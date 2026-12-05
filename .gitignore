@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*.log
+site/
+fisiere_html/
+fisiere_gata/
+_backup_pipeline/
+_rapoarte/
+.venv/
