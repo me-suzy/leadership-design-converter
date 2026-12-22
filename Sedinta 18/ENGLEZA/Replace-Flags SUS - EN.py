@@ -1,13 +1,7 @@
-
-from pathlib import Path as _PipelinePath
-from os import environ as _pipeline_env
-SCRIPT_DIR = _PipelinePath(__file__).resolve().parent
-WORK_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_WORK_ROOT", r"C:\Folder1"))
-
 import os
 import re
 
-folder_path = str(WORK_ROOT / 'fisiere_gata')
+folder_path = r"c:\Folder1\fisiere_gata"
 
 pattern = re.compile(
     r'(                <!-- FLAGS_1 -->\s*'

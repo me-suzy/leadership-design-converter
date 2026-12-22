@@ -1,9 +1,3 @@
-
-from pathlib import Path as _PipelinePath
-from os import environ as _pipeline_env
-SCRIPT_DIR = _PipelinePath(__file__).resolve().parent
-WORK_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_WORK_ROOT", r"C:\Folder1"))
-
 import os
 import re
 from datetime import datetime
@@ -452,7 +446,7 @@ def process_html_file_smart(file_path):
         return "error"
 
 # === MAIN ===
-input_dir = str(WORK_ROOT / 'fisiere_gata')
+input_dir = 'c:\\Folder1\\fisiere_gata'
 
 files_updated = []
 files_no_changes = []

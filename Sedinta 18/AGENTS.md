@@ -1,0 +1,1 @@
+Păstrează toate scripturile auxiliare create pentru această lucrare (.py, .ps1, .sh, .bat etc.) în subfolderul `SCripturi de verificare`. Nu le șterge după rulare. Include instrucțiuni de reluare a testelor.

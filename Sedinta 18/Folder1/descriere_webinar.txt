@@ -1,0 +1,6 @@
+                                <ul>
+									{}<li>
+                                        	şi mai multe
+                                    </li>
+                                </ul>
+								

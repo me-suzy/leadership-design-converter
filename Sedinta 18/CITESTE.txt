@@ -1,0 +1,5 @@
+Înlocuiește cele două fișiere din arhivă în dosarul Sedinta 18, păstrând structura dosarelor.
+CHATGPT-trecerea-la-design-2026.py se copiază direct în Sedinta 18.
+loader.html.txt se copiază în Sedinta 18\design-2026-assets.
+
+Rulează BAT-ul pentru limba dorită și publică HTML-ul regenerat. Pentru proba din Chrome, intră la Network, bifează Disable cache, selectează 3G și reîncarcă pagina. Versiunea afișează punctele roșii dacă încărcarea depășește 350 ms și are o limită de 10 secunde de la pornirea scriptului.

@@ -1,9 +1,3 @@
-
-from pathlib import Path as _PipelinePath
-from os import environ as _pipeline_env
-SCRIPT_DIR = _PipelinePath(__file__).resolve().parent
-WORK_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_WORK_ROOT", r"C:\Folder1"))
-
 import re
 import os
 
@@ -73,7 +67,7 @@ def replace_white_spaces_only_html_php(tag_name, directory_name):
 if __name__ == '__main__':
     # setezi numele folderului
     # nu uita de slash-urile duble
-    directory_name = str(WORK_ROOT / 'fisiere_gata')
+    directory_name = "c:\\Folder1\\fisiere_gata"
     # setezi numele tag-ului
     tag_name = 'p'
     # apelezi functia care itereaza prin director

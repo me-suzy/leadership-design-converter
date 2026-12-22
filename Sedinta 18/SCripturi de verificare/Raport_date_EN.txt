@@ -1,0 +1,20 @@
+﻿E:\Carte\BB\17 - Site Leadership\Principal\en
+2068 fișiere HTML/HTM, 2048 pagini cu date text_dreapta, 4038 date. 17 semnalări.
+{'date': 4038, 'Lună neengleză sau greșită': 8, 'Format diferit': 9}
+Lună neengleză sau greșită	E:\Carte\BB\17 - Site Leadership\Principal\en\ABOUT\about.html:454	On Mai 07, 2022, in Leadership Expert , by Neculai Fantanaru
+Lună neengleză sau greșită	E:\Carte\BB\17 - Site Leadership\Principal\en\Python Files\creating-a-batch-processing-powershell-with-regex-and-html-tags-parsing.html:444	On Iunie 16, 2021, in Python Scripts Examples , by Neculai Fantanaru
+Lună neengleză sau greșită	E:\Carte\BB\17 - Site Leadership\Principal\en\Python Files\creating-a-batch-processing-python-with-regex-and-html-tags-parsing.html:444	On Iunie 16, 2021, in Python Scripts Examples , by Neculai Fantanaru
+Format diferit	E:\Carte\BB\17 - Site Leadership\Principal\en\Python Files\deepl-api-key-python-code-text-google-translation-beautifulsoup-languages-translate.html:449	June 20, 2021, in Python Scripts Examples , by Neculai Fantanaru
+Format diferit	E:\Carte\BB\17 - Site Leadership\Principal\en\Python Files\example-google-translate-api-key-python-code-beautifulsoup.html:449	June 20, 2021, in Python Scripts Examples , by Neculai Fantanaru
+Format diferit	E:\Carte\BB\17 - Site Leadership\Principal\en\Python Files\example-python-google-translate-any-text-html-file-version-2.html:449	June 20, 2021, in Python Scripts Examples , by Neculai Fantanaru
+Format diferit	E:\Carte\BB\17 - Site Leadership\Principal\en\Python Files\example-python-google-translate-any-text-html-file.html:449	June 20, 2021, in Python Scripts Examples , by Neculai Fantanaru
+Format diferit	E:\Carte\BB\17 - Site Leadership\Principal\en\Python Files\parsing-python-how-to-copy-a-section-of-data-from-one-html-file-to-other-html-files.html:449	June 20, 2021, in Python Scripts Examples , by Neculai Fantanaru
+Format diferit	E:\Carte\BB\17 - Site Leadership\Principal\en\Python Files\python-code-text-google-translate-website-translation-beautifulsoup-library.html:449	June 20, 2021, in Python Scripts Examples , by Neculai Fantanaru
+Format diferit	E:\Carte\BB\17 - Site Leadership\Principal\en\Python Files\python-code-text-google-translate-website-translation-beautifulsoup-new.html:449	June 20, 2021, in Python Scripts Examples , by Neculai Fantanaru
+Format diferit	E:\Carte\BB\17 - Site Leadership\Principal\en\Python Files\python-code-text-google-translate-website-translation-version2.html:449	June 20, 2021, in Python Scripts Examples , by Neculai Fantanaru
+Lună neengleză sau greșită	E:\Carte\BB\17 - Site Leadership\Principal\en\Python Files\python-delete-double-empty-spaces-in-html-tags.html:462	On Noiembrie 23, 2021, in Python Scripts Examples , by Neculai Fantanaru
+Lună neengleză sau greșită	E:\Carte\BB\17 - Site Leadership\Principal\en\Python Files\python-find-those-links-that-are-repeated-in-other-html-pages-in-the-same-folder.html:449	On Noiembrie 23, 2021, in Python Scripts Examples , by Neculai Fantanaru
+Format diferit	E:\Carte\BB\17 - Site Leadership\Principal\en\Python Files\python-google-translate-beautifulsoup-library-save-title-tag-as-link.html:449	June 20, 2021, in Python Scripts Examples , by Neculai Fantanaru
+Lună neengleză sau greșită	E:\Carte\BB\17 - Site Leadership\Principal\en\Python Files\python-parsing-move-html-links-in-another-frame.html:449	On Noiembrie 23, 2021, in Python Scripts Examples , by Neculai Fantanaru
+Lună neengleză sau greșită	E:\Carte\BB\17 - Site Leadership\Principal\en\Python Files\python-replaces-the-string-nbsp-with-a-space-and-then-removes-all-duplicate-spaces-from-html-tags.html:459	On Noiembrie 23, 2021, in Python Scripts Examples , by Neculai Fantanaru
+Lună neengleză sau greșită	E:\Carte\BB\17 - Site Leadership\Principal\en\Python Files\updates.html:468	On Mai 14, 2022, in Leadership GT-Accent , by Neculai Fantanaru

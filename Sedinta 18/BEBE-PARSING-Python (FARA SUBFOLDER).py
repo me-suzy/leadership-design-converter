@@ -1,16 +1,10 @@
-
-from pathlib import Path as _PipelinePath
-from os import environ as _pipeline_env
-SCRIPT_DIR = _PipelinePath(__file__).resolve().parent
-WORK_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_WORK_ROOT", r"C:\Folder1"))
-
 import requests
 import re
 
 
 # Path to english folder 1
 
-english_folder2 = str(WORK_ROOT / 'fisiere_gata')
+english_folder2 = r"c:\\Folder1\\fisiere_gata"
 # english_folder2 = r"e:\\Carte\\BB\\17 - Site Leadership\\Principal 2022\\ro"
 # english_folder2 = r"e:\\Carte\\BB\\17 - Site Leadership\\Principal\\2024 - TRADUCERI\\si"
 

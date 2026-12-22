@@ -1,0 +1,1178 @@
+﻿
+  <?php
+    // Use API site scope.
+    define('RW_SDK__API_SCOPE', 'site');
+    
+    // Modify the following definitions to your site details.
+    define('RW_SDK__SITE_ID',         '260506');
+    define('RW_SDK__SITE_PUBLIC_KEY', '235d3ade555f5f6d5e9dad4b7f74f2bc');
+    define('RW_SDK__SITE_SECRET_KEY', 'h1cU0hR-CngbeatDoa+y{KY1Jc~L4hTU');
+    
+    // Include RatingWidget's SDK.
+    require 'src/ratingwidget.php';
+    
+    // Init SDK with your site details (assumes that the SDK located in same folder of this example).
+    $rw_api = new \RatingWidget\Api\Sdk\RatingWidget(
+        RW_SDK__API_SCOPE,
+        RW_SDK__SITE_ID,
+        RW_SDK__SITE_PUBLIC_KEY,
+        RW_SDK__SITE_SECRET_KEY
+    );
+    
+    $item_id = 1507; // Replace that with your rating id.
+    
+    // If you want the rating to work with Rich-Snippets,
+    // set the rating class to one of the following values:
+    //     product, page, blog-post, post, front-post, item
+    $rating_class = 'page';  
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Meta Tags -->
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1, shrink-to-fit=no" name="viewport">
+
+    <title>Cauta Google | Neculai Fantanaru</title>
+	<link rel="canonical" href="https://neculaifantanaru.com/search.html" />
+	<meta name="description" content="Cauta-ma pe google si te voi cauta pe website.">
+    <!-- Favicon -->
+    <link rel="icon" href="https://neculaifantanaru.com/totul_despre_lideri_si_leadership.ico">
+    <!-- Bundle -->
+    <link rel="stylesheet" href="https://neculaifantanaru.com/vendor/css/bundle.min.css">
+    <!-- Plugin Css -->
+    <link rel="stylesheet" href="https://neculaifantanaru.com/vendor/css/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="https://neculaifantanaru.com/vendor/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://neculaifantanaru.com/vendor/css/swiper.min.css">
+
+    <link rel="stylesheet" href="https://neculaifantanaru.com/vendor/css/cubeportfolio.min.css">
+    <!-- Revolution Slider CSS Files -->
+    <link rel="stylesheet" href="https://neculaifantanaru.com/creative-studio/css/navigation.css">
+    <link rel="stylesheet" href="https://neculaifantanaru.com/creative-studio/css/settings.css">
+    <!-- Slick CSS Files -->
+    <link rel="stylesheet" href="https://neculaifantanaru.com/vendor/css/slick.css">
+    <link rel="stylesheet" href="https://neculaifantanaru.com/vendor/css/slick-theme.css">
+    <!-- Select -->
+    <link rel="stylesheet" href="https://neculaifantanaru.com/vendor/css/select2.min.css">
+    <link rel="stylesheet" href="https://neculaifantanaru.com/creative-studio/css/menu.css">
+    <link rel="stylesheet" href="https://neculaifantanaru.com/creative-studio/css/country-dropdown.css">
+    <link rel="stylesheet" href="https://neculaifantanaru.com/creative-studio/css/footer.css">
+
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="https://neculaifantanaru.com/creative-studio/css/style.css">
+    <!-- Custom Style CSS File -->
+    <link rel="stylesheet" href="https://neculaifantanaru.com/creative-studio/css/custom.css">
+    <link rel="stylesheet" href="https://neculaifantanaru.com/creative-studio/css/booksSection.css">
+	
+<meta http-equiv="Content-Language" content="ro"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="resource-type" content="document"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="distribution" content="global"/>
+<meta http-equiv="Cache-control" content="public"/>
+<link rel="alternate" type="application/rss+xml" title="Ultimele Articole" href="https://feeds.feedburner.com/neculaifantanaruro"/>
+<meta name="classification" content="Leadership"/>
+<meta name="keywords" content="lucrarea, artist, aflat, constelatia, gemenilor"/>
+<meta name="abstract" content="Lucrarea unui artist aflat in constelatia gemenilor | Neculai Fantanaru"/>
+<meta name="Robots" content="index,follow"/>
+<meta name='robots' content='max-image-preview:large' />
+<!-- The SEO Framework od Sybre Waaijer -->
+<meta name="robots" content="max-snippet:-1,max-image-preview:standard,max-video-preview:-1" />
+<meta name="googlebot" content="index,follow"/>
+<meta name="Subject" content="Lucrarea unui artist aflat in constelatia gemenilor | Neculai Fantanaru"/>
+<meta name="expire" content="never"/>
+<meta name="revisit-after" content="10 days"/>
+<meta name="copyright" content="Neculai Fantanaru, https://neculaifantanaru.com"/>
+<link rel="sitemap" type="application/rss+xml" href="rss.xml" /> 
+<link rel="image_src" type="image/jpeg" href="https://neculaifantanaru.com/icon-facebook.jpg" style="display:none"/>    
+<meta itemprop="image" content="https://neculaifantanaru.com/icon-facebook.jpg"/>
+<meta property="og:image" content="https://neculaifantanaru.com/icon-facebook.jpg"/>
+<meta property="og:type"  content="article" />
+<meta property="fb:app_id" content="215619111804710"/>
+<meta property="fb:admins" content="1644158242"/>
+<meta property="og:url" content="https://neculaifantanaru.com/search.html"/>
+<meta property="og:image:width" content="688" />
+<meta property="og:image:height" content="150" />
+<meta property="og:locale" content="ro-RO" />
+<meta name="yandex-verification" content="6b7169b283c6c9cc" />
+<meta property="og:title" content="Lucrarea unui artist aflat in constelatia gemenilor | Neculai Fantanaru"/>
+<meta property="og:description" content="Un om care se vede constant printr-un alt om, intr-o calatorie prin evolu?ia artei,incepe sa reactioneze cu dublul sau in virtutea unei mentalitati de nivel superior."/>
+  
+<!-- Schema Org Start -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://neculaifantanaru.com/ochiul-sfant-al-lui-paracelsus.html"
+  },
+  "headline": "Ochiul sfant al lui Paracelsus | Neculai Fantanaru",
+  "description": "Orice privire, chiar daca este pierduta, poate fi restaurata prin intermediul unui singur considerent: simtirea stie totul dinainte ca gandirea efectiva sa aiba loc.",
+  "image": "https://neculaifantanaru.com/icon-facebook.jpg",  
+  "author": {
+    "@type": "Person",
+    "name": "Neculai Fantanaru",
+    "url": "https://neculaifantanaru.com/despre.html"
+  },  
+  "publisher": {
+    "@type": "Organization",
+    "name": "Neculai Fantanaru",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://neculaifantanaru.com/creative-studio/img/logo2.png"
+    }
+  },
+  "datePublished": "2022-02-15",
+  "dateModified": "2022-02-17"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/", 
+  "@type": "Product", 
+  "name": "Ochiul sfant al lui Paracelsus | Neculai Fantanaru",
+  "image": "https://neculaifantanaru.com/icon-facebook.jpg",
+  "description": "Orice privire, chiar daca este pierduta, poate fi restaurata prin intermediul unui singur considerent: simtirea stie totul dinainte ca gandirea efectiva sa aiba loc.",
+  "brand": {
+    "@type": "Brand",
+    "name": "Neculai Fantanaru"
+  },
+  "sku": "NFL",
+  "gtin8": "NFL",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://neculaifantanaru.com/ochiul-sfant-al-lui-paracelsus.html",
+    "priceCurrency": "RON",
+    "price": "0",
+    "priceValidUntil": "2022-02-15",
+    "availability": "https://schema.org/OnlineOnly"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "bestRating": "5",
+    "ratingCount": "55"
+  },
+  "review": {
+    "@type": "Review",
+    "reviewRating": {
+      "@type": "Rating",
+      "ratingValue": "5",
+      "bestRating": "5"
+    },
+    "author": {"@type": "Person", "name": "Neculai Fantanaru"},
+    "publisher": {"@type": "Organization", "name": "Neculai Fantanaru"}
+  }
+}
+</script>
+
+<!-- Schema Org Final -->
+
+
+
+    <style type="text/css">
+        .float-container-stars {
+            padding: 5px;
+            width: 100%;
+        }
+
+        .float-child {
+            width: 50%;
+            float: left;
+            padding: 5px;
+        }
+
+        .bebe-child.green {
+            margin: 0 auto;
+            width: 100%;
+            height: 100%;
+            padding: 5px;
+        }
+
+        .bebe-child.blue {
+            margin: 0 auto;
+
+        }
+
+        .spatiu-liber {}
+
+        .float-container-stars {
+            margin-bottom: 100px;
+        }
+
+        #frame-one1919401971 {
+            height: 500px;
+        }
+
+
+
+        @media (min-width: 767px) {
+            br.hidebreak {
+                display: none;
+            }
+
+
+        }
+
+
+        @media (max-width: 767px) {
+
+            #hidden {
+                display: none;
+            }
+
+            #hidden2 {
+                display: none;
+            }
+        }
+		
+
+    </style>
+  
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5LXZSBG');</script>
+<!-- End Google Tag Manager -->
+
+
+<!-- Google Engine -->
+<script>
+	  (function() {
+		var cx = '016181165756798456857:wsmvvooowks';
+		var gcse = document.createElement('script'); gcse.type = 'text/javascript'; gcse.async = true;
+		gcse.src = (document.location.protocol == 'https:' ? 'https:' : 'http:') +
+			'//www.google.com/cse/cse.js?cx=' + cx;
+		var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(gcse, s);
+	  })();
+</script>
+
+</head>
+<body data-spy="scroll" class="index-modal-body" data-target=".navbar-nav" data-offset="90">
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LXZSBG"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+    <!-- Loader -->
+    <div class="loader" id="loader-fade">
+        <div class="loader-container">
+            <ul class="loader-box">
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+            </ul>
+        </div>
+    </div>
+    <!-- Loader ends -->
+    <!-- Header start -->
+    <header class="index-modal-header">
+        <nav class="navbar navbar-top-default navbar-expand-lg nav-three-circles transparent-bg">
+            <div class="container-fluid">
+                <!--<a class="logo ml-lg-1" href="javascript:void(0)">
+                    <img src="https://neculaifantanaru.com/creative-studio/img/logo-white.png" alt="logo" title="Logo" class="logo-default">
+                    <img src="https://neculaifantanaru.com/creative-studio/img/logo2.png" alt="logo" title="Logo" class="logo-scrolled">
+                </a>-->
+<!-- FLAGS_1 -->
+			  <div class="cautareField">
+                <div align="right">
+
+                  <a href="https://neculaifantanaru.com/search.html"><img src="index_files/flag_lang_ro.jpg" title="ro" alt="ro" width="28" height="19" /></a>&nbsp; <a href="https://neculaifantanaru.com/fr/search.html"><img src="index_files/flag_lang_fr.jpg" title="fr" alt="fr" width="28" height="19" /></a>&nbsp; <a href="https://neculaifantanaru.com/en/search.html"><img src="index_files/flag_lang_en.jpg" title="en" alt="en" width="28" height="19" /></a>&nbsp; <a href="https://neculaifantanaru.com/es/search.html"><img src="index_files/flag_lang_es.jpg" title="es" alt="es" width="28" height="19" /></a>&nbsp; <a href="https://neculaifantanaru.com/pt/search.html"><img src="index_files/flag_lang_pt.jpg" title="pt" alt="pt" width="28" height="19" /></a>&nbsp; <a href="https://neculaifantanaru.com/ar/search.html"><img src="index_files/flag_lang_ae.jpg" width="28" height="19" title="ar" alt="ar" /></a>&nbsp; <a href="https://neculaifantanaru.com/zh/search.html"><img src="index_files/flag_lang_zh.jpg" width="28" height="19" title="zh" alt="zh" /></a>&nbsp; <a href="https://neculaifantanaru.com/hi/search.html"><img src="index_files/flag_lang_hi.jpg" width="28" height="19" title="hi" alt="hi" /></a>&nbsp; <a href="https://neculaifantanaru.com/de/search.html"><img src="index_files/flag_lang_de.jpg" width="28" height="19" title="de" alt="de" /></a>&nbsp; <a href="https://neculaifantanaru.com/ru/search.html"><img src="index_files/flag_lang_ru.jpg" width="28" height="19" title="ru" alt="ru" /></a>
+</div>
+</div>
+<!-- FLAGS -->
+                <div class="collapse navbar-collapse d-none d-lg-block">
+                    <ul class="nav navbar-nav mx-auto index-modal-top-menu">
+                        <li class="nav-item"> <a href="https://neculaifantanaru.com/en/" class="nav-link home-link" ><i class="fa fa-home"></i> HOME</a></li>
+                        <li class="nav-item"> <a href="https://neculaifantanaru.com/leadership-art20/" target="_new"  alt="ART 2.0" class="nav-link" >ART 2.0</a></li>
+                        <li class="nav-item"> <a href="https://neculaifantanaru.com/leadership-art30/" target="_new"  alt="ART 3.0" class="nav-link" >ART 3.0</a></li>
+                        <li class="nav-item"> <a href="https://neculaifantanaru.com/leadership-art40/" target="_new"  alt="ART 4.0" class="nav-link" >ART 4.0</a></li>
+                        <li class="nav-item"> <a href="https://neculaifantanaru.com/leadership-art50/" target="_new"  alt="ART 5.0" class="nav-link" >ART 5.0</a></li>
+						<li class="nav-item"> <a href="https://neculaifantanaru.com/leadership-art60/" target="_new"  alt="ART 6.0" class="nav-link" >ART 6.0</a></li>
+                        <li class="nav-item"> <a href="https://neculaifantanaru.com/webinars.html" target="_new"  alt="Webinars" class="nav-link webinar">Webn</a></li>
+						<li class="nav-item"> <a href="https://neculaifantanaru.com/membership.html" target="_new"  alt="Membership" class="nav-link webinar">Member</a></li>
+                    </ul>
+                </div>
+                <!-- side menu open button -->
+                <a class="menu_bars d-inline-block menu-bars-setting2 sidemenu_toggle">
+                    <div class="menu-lines">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Side Menu -->
+        <div class="side-menu center">
+            <div class="quarter-circle">
+                <div class="menu_bars2 active" id="btn_sideNavClose">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="inner-wrapper justify-content-center">
+                <div class="col-md-12 text-center">
+                    <a href="javascript:void(0)" class="logo-full mb-4"><img src="https://neculaifantanaru.com/creative-studio/img/logo-pure-white.png" alt=""></a>
+                </div>
+                <nav class="side-nav m-0">
+                    <!--<ul class="navbar-nav flex-lg-row">
+                        <li class="nav-item"> <a href="./index-creative-studio.html#home" class="nav-link">home</a></li>
+                        <li class="nav-item"> <a href="./index-creative-studio.html#about" class="nav-link">about</a></li>
+                        <li class="nav-item"> <a href="./index-creative-studio.html#work" class="nav-link">work</a></li>
+                        <li class="nav-item"> <a href="./index-creative-studio.html#pricing" class="nav-link">pricing</a></li>
+                        <li class="nav-item"> <a href="./index-creative-studio.html#clients" class="nav-link">clients</a></li>
+                        <li class="nav-item"> <a href="#blog" class="nav-link active">blog</a></li>
+                        <li class="nav-item"> <a href="./index-creative-studio.html#contact" class="nav-link">contact</a></li>
+                    </ul>-->
+                    <ul class="sidebar-menu">
+						<li>
+                            <a href="https://neculaifantanaru.com/lideri-si-atitudine.html">
+                                <span>Lideri &#351;i atitudine</span>
+                            </a>
+                        </li>
+						<li>
+                            <a href="#">
+                                <span>Leadership magic</span>
+                            </a>
+                        </li>
+						<li>
+                            <a href="#">
+                                <span>Leadership de succes</span>
+                            </a>
+                        </li>
+						<li>
+                            <a href="#">
+                                <span>Resurse umane</span>
+                            </a>
+                        </li>
+                        
+                        <li>
+                            <a href="#">
+                                <span>Link Name</span> <i class="fa fa-angle-left pull-right"></i>
+                            </a>
+                            <ul class="sidebar-submenu">
+                                <li><a href="#">Link Name</a></li>
+                                <li><a href="#">Link Name</a></li>
+                                <li><a href="#">Link Name</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Link Name</span> <i class="fa fa-angle-left pull-right"></i>
+                            </a>
+                            <ul class="sidebar-submenu">
+                                <li><a href="#">Link Name</a></li>
+                                <li><a href="#">Link Name</a></li>
+                                <li><a href="#">Link Name</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Link Name</span> <i class="fa fa-angle-left pull-right"></i>
+                            </a>
+                            <ul class="sidebar-submenu">
+                                <li><a href="#">Link Name</a></li>
+                                <li><a href="#">Link Name</a></li>
+                                <li><a href="#">Link Name</a></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span>Single Link</span>
+                            </a>
+                        </li>
+
+
+                    </ul>
+                </nav>
+<!-- AM SCOS 
+                <div class="side-footer text-white w-132">
+                    <ul class="social-icons-simple">
+                        <li class="side-menu-icons"><a href="javascript:void(0)"><i class="fab fa-facebook-f color-white"></i> </a> </li>
+                        <li class="side-menu-icons"><a href="javascript:void(0)"><i class="fab fa-instagram color-white"></i> </a> </li>
+                        <li class="side-menu-icons"><a href="javascript:void(0)"><i class="fab fa-twitter color-white"></i> </a> </li>
+                    </ul>
+                    <p class="text-white">&copy; 2022 Neculai Fantanaru</p>
+                </div>
+ AM SCOS 2 -->
+            </div>
+        </div>
+        <a id="close_side_menu" href="javascript:void(0);"></a>
+        <!--Side Menu-->
+    </header>
+    <!-- Header end -->
+    <!-- Page Header -->
+    <!-- <section class="page_header pb-0 w-132"> -->
+            <!-- Main Section start -->
+    <section class="text-center home-banner pt-md-0 index-modal-hero" id="home">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <a href="#." class="banner-logo">
+                        <img src="creative-studio/img/logo.png" alt="img">
+                    </a>
+                    <div class="heading">Neculai Fântânaru </div>
+                    <p class="motto-subtitle">Totul depinde de cine conduce</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Main Section end -->
+	<section class="text-center home-banner pt-md-0 d-none" id="home">
+        <div class="bg-overlay "></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 page-content position-relative text-white text-center">
+                   
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Page Header -->
+	
+	
+    <!-- Blog starts -->
+    <section id="blog" class="bg-light-gray text-left">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <!-- Blog List Inner -->
+                    <div class="blog-listing-inner heading-space-half">
+
+                    </div>
+                </div>
+                <!-- Blog Left Listing -->
+                <div class="col-lg-8 col-md-7">
+                    <div class="blog-box heading-space-half m-md-0">
+                        <!-- Blog List Inner -->
+                        <div class="blog-listing-inner news_item">
+                            <div class="news_desc" itemscope itemtype="http://schema.org/Product">
+                                <h1 class="custom-h1" itemprop="name">Lucrarea unui artist aflat &icirc;n constela&#355;ia gemenilor </h1>
+                                <div class="blog-post mt-25px mb-20px d-flex align-items-center flex-wrap flex-lg-row justify-content-start">
+                                    <!--STARTDATES-->
+                                    <i class="fa fa-calendar mx-1"></i>
+                                    <a href="javascript:void(0)" class="color-black">On Februarie 10, 2022</a>
+									<div class="color-black mt-lg-0" id="hidden">, in</div>
+                                    <a href="https://neculaifantanaru.com/leadership-fx-intensive.html" title="Vezi toate articolele din Leadership Y4-Titanium" class="color-green font-weight-600 mx-1" id="hidden"> in Leadership Y4-Titanium</a>
+                                    <a href="javascript:void(0)" id="hidden2" class="color-black mr-2 mt-lg-0">by Neculai Fantanaru</a>
+                                    <!--FINNISHDATES-->
+                                </div>
+       <!-- ARTICOL FINAL -->
+            <div class="main-content">
+<h1>&nbsp;</h1><p></p>
+            <!-- <gcse:searchbox-only></gcse:searchbox-only> --> 
+            <gcse:searchresults-only></gcse:searchresults-only>			</div>
+
+
+       <!-- ARTICOL FINAL -->
+
+
+                                <div class="col-sm-12 p-0" id="result"></div>
+
+                                <div class="float-container-stars">
+
+                                    <div class="float-child">
+                                        <div class="sharethis-inline-share-buttons"></div>
+                                    </div>
+
+                                      <div class="float-child">
+                                        <!-- STARS R -->
+                                        <div
+                                            class="rw-ui-container rw-class-<?php echo $rating_class ?> rw-urid-<?php echo $item_id ?>">
+                                        </div>
+                                        <!-- STARS R2 -->
+                                    </div>
+
+                                </div>
+
+                                <!-- AICI PUI LINIE GOALA -->
+
+                                <div class="company-contact-form">
+
+
+
+                                    <div class="bebe-container">
+
+                                        <div class="bebe-child green">
+                                            <img src="index_files/join-comunitate.gif" width="487" height="162"
+                                                alt="Alatura-te Comunitatii Neculai Fantanaru" style="width: 100%;" />
+                                        </div>
+
+                                        <div class="bebe-child blue">
+                                            <a name="form1919401971" id="formAnchor1919401971"></a>
+                                            <script
+                                                src="https://fs2.formsite.com/include/form/embedManager.js?1919401971"></script>
+                                            <script>
+                                                EmbedManager.embed({
+                                                    key: "https://fs2.formsite.com/res/showFormEmbed?EParam=m_OmK8apOTAL-J4kjDS9NNt7h1SghSJ6&1919401971",
+                                                    width: "132%"
+                                                });
+                                            </script>
+                                        </div>
+
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Blog Widgets -->
+                <div class="col-lg-4 col-md-5">
+                    <div class="text-left">
+             <!-- Search Box -->
+                <div class="widget heading-space-half wow fadeIn" data-wow-delay="300ms">
+                   
+					<form action="https://neculaifantanaru.com/search.html" method="get" id="site-search" class="search-box">
+
+                        <div class="input-group">
+                            <input type="search" name="q" id="q" class="form-control" placeholder="Enter keyword..." required>
+                            <button type="submit" class="search-addon"><i class="fa fa-search line-height-35px"></i> </button>
+                        </div>
+                    </form>
+                </div>
+                <!-- Recent Post -->
+                <div class="widget heading-space-half wow fadeIn post-container" data-wow-delay="350ms">
+                    <h5 class="color-black font-weight-632 text-capitalize mb-4">Cele mai citite</h5>
+                    <div class="single-post mx-1">
+                        <i class="fa fa-calendar mx-1"></i>
+                        <div class="text">
+                            <a href="https://neculaifantanaru.com/ochii-mei-vad-lucruri-pe-care-tu-nu-le-vezi.html" class="color-grey">Ochii mei vad lucruri pe care tu nu le vezi</a>
+                        </div>
+                    </div>
+					
+                    <div class="single-post mx-1">
+                        <i class="fa fa-calendar mx-1"></i>
+                        <div class="text">
+                            <a href="https://neculaifantanaru.com/te-admir-cu-ochii-ce-nu-i-vezi.html" class="color-grey">Te admir cu ochii, ce nu-i vezi</a>
+                        </div>
+                    </div>
+					
+                    <div class="single-post mx-1">
+                        <i class="fa fa-calendar mx-1"></i>
+                        <div class="text">
+                            <a href="https://neculaifantanaru.com/autenticitatea-omului-care-se-gandeste-pe-sine.html" class="color-grey">Autenticitatea omului care se gandeste pe sine</a>
+                        </div>
+                    </div>
+					
+                    <div class="single-post mx-1">
+                        <i class="fa fa-calendar mx-1"></i>
+                        <div class="text">
+                            <a href="https://neculaifantanaru.com/ochiul-sfant-al-lui-paracelsus.html" class="color-grey">Ochiul sf&acirc;nt al lui Paracelsus</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <!-- Categories -->
+                    <div class="widget heading-space-half wow fadeIn categories-container" data-wow-delay="432ms">
+                        <h5 class="color-black font-weight-632 text-capitalize">Categories</h5>
+                        <div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/lideri-si-atitudine.html" title="Lideri &#351;i Atitudine">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Lideri &#351;i Atitudine <span>32</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-magic.html" title="Leadership Magic">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership Magic <span>32</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-de-succes.html" title="Leadership de Succes">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership de Succes <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/hr-resurse-umane.html" title="Resurse Umane">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Resurse Umane <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/legile-conducerii.html" title="Legile Conducerii">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Legile Conducerii <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-total.html" title="Leadership Total">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership Total <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-de-durata.html" title="Leadership de Durat&#259;">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership de Durat&#259; <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/principiile-conducerii.html" title="Principiile Conducerii">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Principiile Conducerii <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-plus.html" title="Leadership Plus">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i>  Leadership Plus <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/calitatile-unui-lider.html" title="Calit&#259;&#355;ile unui Lider">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Calit&#259;&#355;ile unui Lider <span>22</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-de-varf.html" title="Leadership de V&#229;rf">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership de V&#229;rf <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-impact.html" title="Leadership Impact">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership Impact <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/dezvoltare-personala.html" title="Dezvoltare Personal&#259;">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Dezvoltare Personal&#259; <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/aptitudini-si-abilitati-de-leadership.html" title="Aptitudini &#351;i Abilit&#259;&#355;i">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Aptitudini &#351;i Abilit&#259;&#355;i <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-real.html" title="Leadership Real">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership Real <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-de-baza.html" title="Leadership de Baz&#259;">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership de Baz&#259; <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-360.html" title="Leadership 360&#732;">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership 360&#732; <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-pro.html" title="Leadership Pro">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership Pro <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-expert.html" title="Leadership Expert">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership Expert <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-know-how.html" title="Leadership Know-How">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership Know-How <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/jurnal-de-leadership.html" title="Jurnal de Leadership">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Jurnal de Leadership <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/alpha-leadership.html" title="Alpha Leadership">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Alpha Leadership <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-on-off.html" title="Leadership On/Off">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership On/Off <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-deluxe.html" title="Leadership Deluxe">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership Deluxe <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-xxl.html" title="Leadership XXL-Pack">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership XXL-Pack <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-50-extra.html" title="Leadership &plus;50% Extra">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership &plus;50% Extra <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-fusion.html" title="Leadership Fusion">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership Fusion <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-v8.html" title="Leadership V8">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership V8 <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-x3-silver.html" title="Leadership X3-Silver">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership X3-Silver <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-q2-sensitive.html" title="Leadership Q2-Sensitive">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership Q2-Sensitive <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-t7-hybrid.html" title="Leadership T7-Hybrid">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership T7-Hybrid <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-n6-celsius.html" title="Leadership N6-Celsius">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership N6-Celsius <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-s4-quartz.html" title="Leadership S4-Quartz">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership S4-Quartz <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-gt-accent.html" title="Leadership GT-Accent">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership GT-Accent <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-fx-intensive.html" title="Leadership Y4-Titanium">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership Y4-Titanium <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-iq-light.html" title="Leadership IQ-Light">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership IQ-Light <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-7th-edition.html" title="Leadership 7th Edition">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership 7th Edition <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-xs-analytics.html" title="Leadership XS-Analytics">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership XS-Analytics <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-z3-extended.html" title="Leadership Z3-Extended">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership Z3-Extended <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-ex-elite.html" title="Leadership eX-Elite">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership eX-Elite <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-w3-integra.html" title="Leadership W3-Integra">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership W3-Integra <span>32</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-sx-experience.html" title="Leadership sX-Experience">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership sX-Experience <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-y5-superzoom.html" title="Leadership Y5-SuperZoom">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership Y5-SuperZoom <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/performance-ex-flash.html" title="Performance eX-Flash">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Performance eX-Flash <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-mindware.html" title="Leadership Mindware">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership Mindware <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-r2-premiere.html" title="Leadership R2-Premiere">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership R2-Premiere <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-y4-titanium.html" title="Leadership Y4-Titanium">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership Y4-Titanium <span>29</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/leadership-quantum-xx.html" title="Leadership Quantum-XX">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Leadership Quantum-XX <span>32</span> </p>
+                                </a>
+                            </div>
+                            <div class="categories-name">
+                                <a href="https://neculaifantanaru.com/python-scripts-examples.html" title="Python Scripts Examples">
+                                    <p class="font-16 color-grey text-capitalize"><i class="fa fa-angle-right font-14 color-blue mr-1"></i> Python Scripts Examples <span>32</span> </p>
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- BOOKS START -->
+                    <div class="widget heading-space-half wow fadeIn books-container d-none d-md-block" data-wow-delay="432ms">
+                        <div class="books">
+                            <div class="book">
+                                <h6 class="book-title">Cele 63 de calit&#259;&#355;i ale liderului</h6>
+                                <div class="book-description-image">
+                                    <a href="https://neculaifantanaru.com/produs-cele-63-de-calitati-ale-liderului.html"><img src="index_files/cele-63-de-calitati-ale-liderului.gif" class="book-img" alt="Cele 63 de calit&#259;&#355;i ale liderului"/></a>
+                                    <p class="book-description">De ce s&#259; cite&#351;ti aceast&#259; carte? Pentru c&#259; este hot&#259;r&#226;toare pentru optimizarea performan&#355;elor tale. Fiindc&#259; pune accent mai mult pe latura uman&#259; dec&#226;t pe conceptul de business, ceea ce permite cu u&#351;urin&#355;&#259; citirea &#351;i &icirc;n&#355;elegerea ei.</p>
+                                </div>
+                                <div class="text-right book-read-more">
+                                    <a href="https://neculaifantanaru.com/produs-cele-63-de-calitati-ale-liderului.html">More <i class="fa fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+							
+                            <div class="book">
+                                <h6 class="book-title">Leadership - Magia m&#259;iestriei</h6>
+                                <div class="book-description-image">
+                                    <a href="https://neculaifantanaru.com/produs-leadership-magia-maiestriei.html"><img src="index_files/coperta_mica_magia_maiestriei_reclama.gif" class="book-img" alt="Leadership - Magia m&#259;iestriei"/></a>
+                                    <p class="book-description">Tr&#259;s&#259;tura esen&#355;ial&#259; a acestei c&#259;r&#355;i, fa&#355;&#259; de altele existente pe pia&#355;&#259; din acela&#351;i domeniu, este aceea c&#259; descrie, prin exemple, competen&#355;ele ideale ale unui lider. N-am sus&#355;inut niciodat&#259; c&#259; e&#351;te u&#351;or s&#259; devii un lider foarte bun, dar dac&#259; ve&#355;i urma pas cu pas...</p>
+                                </div>
+                                <div class="text-right book-read-more">
+                                    <a href="https://neculaifantanaru.com/produs-leadership-magia-maiestriei.html">More <i class="fa fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+
+                            <div class="book">
+                                <h6 class="book-title">Atingerea maestrului</h6>
+                                <div class="book-description-image">
+                                    <a href="https://neculaifantanaru.com/produs-atingerea-maestrului.html"><img src="index_files/coperta_mica_atingerea_maestrului.gif" class="book-img" alt="Atingerea maestrului"/></a>
+                                    <p class="book-description">Pentru unii lideri &bdquo;a conduce&rdquo; &icirc;nseamn&#259; mai mult a juca un joc de &#351;ah, un joc de inteligen&#355;&#259; &#351;i perspicacitate; pentru al&#355;ii un joc de noroc, un joc pe care cred c&#259;-l pot c&#226;&#351;tiga merg&#226;nd de fiecare dat&#259; la risc &#351;i pariind totul pe o singur&#259; carte.
+</p>
+                                </div>
+                                <div class="text-right book-read-more">
+                                    <a href="https://neculaifantanaru.com/produs-atingerea-maestrului.html">More <i class="fa fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+
+                            <div class="book">
+                                <h6 class="book-title">Leadership Puzzle</h6>
+                                <div class="book-description-image">
+                                    <a href="https://neculaifantanaru.com/produs-leadership-puzzle.html"><img src="index_files/coperta_mica_leadership_puzzle.gif" class="book-img" alt="Leadership Puzzle"/></a>
+                                    <p class="book-description">Am scris aceast&#259; carte, care combin&#259; &icirc;ntr-un mod simplu dezvoltarea personal&#259; cu leadershipul, ca pe un joc de puzzle, unde trebuie s&#259; combina&#355;i toate piesele date pentru a reconstitui imaginea de ansamblu.
+</p>
+                                </div>
+                                <div class="text-right book-read-more">
+                                    <a href="https://neculaifantanaru.com/produs-leadership-puzzle.html">More <i class="fa fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+
+                            <div class="book">
+                                <h6 class="book-title">Performan&#355;a &icirc;n conducere</h6>
+                                <div class="book-description-image">
+                                    <a href="https://neculaifantanaru.com/produs-performanta-in-conducere.html"><img src="index_files/coperta_mica_performanta_in_conducere_reclama.gif" class="book-img" alt="Leadership - Pe &icirc;n&#355;elesul tuturor"/></a>
+                                    <p class="book-description">Scopul acestei c&#259;r&#355;i este de a v&#259; oferi c&#226;t mai multe informa&#355;ii pre&#355;ioase prin exemple concrete, &#351;i de a v&#259; ar&#259;ta o cale prin care s&#259; dob&#226;ndi&#355;i capacitatea de a-i determina pe ceilal&#355;i s&#259; vad&#259; lucrurile din aceea&#351;i perspectiv&#259; ca dumneavoastr&#259;.
+</p>
+                                </div>
+                                <div class="text-right book-read-more">
+                                    <a href="https://neculaifantanaru.com/produs-performanta-in-conducere.html">More <i class="fa fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+
+                            <div class="book">
+                                <h6 class="book-title">Leadership - Pe &icirc;n&#355;elesul tuturor</h6>
+                                <div class="book-description-image">
+                                    <a href="https://neculaifantanaru.com/produs-leadership-pe-intelesul-tuturor.html"><img src="index_files/coperta_leadership_pe_intelesul_tuturor_reclama.gif" class="book-img" alt="Leadership - Pe &icirc;n&#355;elesul tuturor"/></a>
+                                    <p class="book-description">Urm&#259;resc &icirc;n r&#226;ndurile acestei c&#259;r&#355;i s&#259; trezesc interesul omului obi&#351;nuit pentru ac&#355;iune &#351;i succes.  Mesajul acestui volum este c&#259; o na&#355;iune puternic&#259; este format din oameni puternici &#351;i de succes. Iar fiecare din noi  are poten&#355;ial, deci succes&hellip;
+</p>
+                                </div>
+                                <div class="text-right book-read-more">
+                                    <a href="https://neculaifantanaru.com/produs-leadership-pe-intelesul-tuturor.html">More <i class="fa fa-arrow-right"></i></a>
+                                </div>
+                            </div>
+                           
+
+                    </div>
+					<!-- BOOKS FINAL -->
+										
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+    <!-- Blog ends -->
+    <!-- Footer starts -->
+    <footer class="p-half bg-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 col-sm-12 text-center">
+                    <ul class="footer-icons mb-4">
+                        <li><a href="javascript:void(0)" class="wow fadeInUp facebook"><i class="fab fa-facebook-f"></i> </a> </li>
+                        <li><a href="javascript:void(0)" class="wow fadeInDown twitter"><i class="fab fa-twitter"></i> </a> </li>
+                        <li><a href="javascript:void(0)" class="wow fadeInUp google"><i class="fab fa-google"></i> </a> </li>
+                        <li><a href="javascript:void(0)" class="wow fadeInDown linkedin"><i class="fab fa-linkedin-in"></i> </a> </li>
+                        <li><a href="javascript:void(0)" class="wow fadeInUp instagram"><i class="fab fa-instagram"></i> </a> </li>
+                        <li><a href="javascript:void(0)" class="wow fadeInDown pinterest"><i class="fab fa-pinterest-p"></i> </a> </li>
+                    </ul>
+                    <p class="copyrights mt-2 mb-2">&copy; 2022 Neculai Fantanaru</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer ends -->
+
+
+    <footer class="main-footer">
+        <div class="footer-top bg-dark">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="content">
+                            <h5>
+                                OUR LOCATIONS
+                            </h5>
+                            <p>
+                                Eşti interesat de leadership şi doreşti să iei legătura cu mine?
+                            </p>
+
+                        </div>
+                        <a href="https://neculaifantanaru.com/contact.html"><button class="btn-block">Contactează-mă</button></a></a>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="content">
+                            <h5>
+                                LĂSĂŢI NR. DE TELEFON
+                            </h5>
+                            <p>
+                                Lasă-mi numărul tău de telefon şi te voi contacta eu cât se poate de repede.
+                            </p>
+                            <div class="input-group">
+                                <input type="text" placeholder="RO: +4 (0) 750 193 697" />
+                                <button>Trimite</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="content">
+                            <h5>
+                                TRIMITE ADRESA DE E-MAIL
+                            </h5>
+                            <p>
+                                Lasă-mi adresa ta de E-mail şi te voi contacta eu cât se poate de repede.
+                            </p>
+                            <div class="input-group">
+                                <input type="text" placeholder="Enter email address" />
+                                <button>Trimite</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container d-flex footer-content">
+                <div class="logo-container">
+                    <img src="https://neculaifantanaru.com/creative-studio/img/logo2.png" alt="company logo" />
+
+                </div>
+                <div class="footer-menu-container">
+                    <div class="menu1">
+                        <h6>Contact</h6>
+                        <ul>
+                            <li><a href="https://neculaifantanaru.com/despre.html">Despre</a></li>
+                            <li><a href="https://neculaifantanaru.com/feedback.html">Feedback</a></li>
+                            <li><a href="https://neculaifantanaru.com/contact.html">Contact</a></li>
+                            <li><a href="https://neculaifantanaru.com/directory.html">Site Map</a></li>
+							<li><a href="https://neculaifantanaru.com/newsletter.html">Newsletter</a></li>
+                        </ul>
+                    </div>
+                    <div class="menu2">
+                        <h6>Termeni</h6>
+                        <ul>
+                            <li><a href="https://neculaifantanaru.com/en/privacy-policy.html">Privacy</a></li>
+                            <li><a href="https://neculaifantanaru.com/termeni-si-conditii.html">Termeni si conditii</a></li>
+							<li><a href="https://neculaifantanaru.com/parteneri.html">Parteneri</a></li>
+                        </ul>
+                    </div>
+                    <div class="menu3">
+                       <h6>Proiecte</h6>
+                        <ul>
+                            <li><a href="https://neculaifantanaru.com/scenarii-de-film.html">Scenarii de film</a></li>
+                            <li><a href="https://neculaifantanaru.com/carti-leadership.html">Cărţi</a></li>
+							<li><a href="https://neculaifantanaru.com/evenimente.html">Evenimente</a></li>
+							<li><a href="https://neculaifantanaru.com/training-si-consultanta.html">Training şi consultanţă</a></li>
+                        </ul>
+                    </div>
+                    <div class="menu4">
+                        <h6>Ai nevoie de ajutor?</h6>
+                        <p>Please contact our customer service.</p>
+                        <div class="links">
+                            <a href="#">Trimite E-mail</a>
+                            <a href="#">Call Me</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <div class="container">
+                <div class="copyright-text">
+                    © 2022 Copyright
+                </div>
+                <ul>
+                    <li><a href="#">Privacy</a></li>
+                    <li><a href="#">Terms and Conditions</a></li>
+                    <li><a href="#">LIMBA ROMANA</a></li>
+                </ul>
+                <div>
+                    Created & powered by: Neculai Fantanaru
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- JavaScript -->
+    <script src="https://neculaifantanaru.com/vendor/js/bundle.min.js"></script>
+
+    <!-- Plugin Js -->
+    <script src="https://neculaifantanaru.com/vendor/js/jquery.fancybox.min.js"></script>
+    <script src="https://neculaifantanaru.com/vendor/js/owl.carousel.min.js"></script>
+    <script src="https://neculaifantanaru.com/vendor/js/swiper.min.js"></script>
+    <script src="https://neculaifantanaru.com/vendor/js/jquery.cubeportfolio.min.js"></script>
+    <script src="https://neculaifantanaru.com/vendor/js/jquery.appear.js"></script>
+    <script src="https://neculaifantanaru.com/vendor/js/parallaxie.min.js"></script>
+    <script src="https://neculaifantanaru.com/vendor/js/wow.min.js"></script>
+    <script src="https://neculaifantanaru.com/vendor/js/select2.min.js"></script>
+    <!-- Morphtext File -->
+    <script src="https://neculaifantanaru.com/creative-studio/js/morphext.min.js"></script>
+    <!-- Slick JS File -->
+    <script src="https://neculaifantanaru.com/vendor/js/slick.min.js"></script>
+
+    <!-- REVOLUTION JS FILES -->
+    <script src="https://neculaifantanaru.com/vendor/js/jquery.themepunch.tools.min.js"></script>
+    <script src="https://neculaifantanaru.com/vendor/js/jquery.themepunch.revolution.min.js"></script>
+    <!-- SLIDER REVOLUTION EXTENSIONS -->
+    <script src="https://neculaifantanaru.com/vendor/js/extensions/revolution.extension.actions.min.js"></script>
+    <script src="https://neculaifantanaru.com/vendor/js/extensions/revolution.extension.carousel.min.js"></script>
+    <script src="https://neculaifantanaru.com/vendor/js/extensions/revolution.extension.kenburn.min.js"></script>
+    <script src="https://neculaifantanaru.com/vendor/js/extensions/revolution.extension.layeranimation.min.js"></script>
+    <script src="https://neculaifantanaru.com/vendor/js/extensions/revolution.extension.migration.min.js"></script>
+    <script src="https://neculaifantanaru.com/vendor/js/extensions/revolution.extension.navigation.min.js"></script>
+    <script src="https://neculaifantanaru.com/vendor/js/extensions/revolution.extension.parallax.min.js"></script>
+    <script src="https://neculaifantanaru.com/vendor/js/extensions/revolution.extension.slideanims.min.js"></script>
+    <script src="https://neculaifantanaru.com/vendor/js/extensions/revolution.extension.video.min.js"></script>
+
+    <!-- custom script -->
+    <script src="https://neculaifantanaru.com/creative-studio/js/menu.js"></script>
+    <script src="https://neculaifantanaru.com/creative-studio/js/country-dropdown.js"></script>
+
+    <script src="https://neculaifantanaru.com/creative-studio/js/script.js"></script>
+    <script>
+        $.sidebarMenu($('.sidebar-menu'))
+    </script>
+	
+	
+	
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-1417683-22"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-1417683-22');
+</script>
+
+
+
+<!-- SHARE THIS -->
+<script type="text/javascript" src="//platform-api.sharethis.com/js/sharethis.js#property=5a62f9a7431ad7001336e9f1&product=inline-share-buttons"></script>
+<!-- // SHARE THIS -->
+
+<!-- RATING STAR -->
+
+<script type="text/javascript">(function(d, t, e, m){
+    
+    // Async Rating-Widget initialization.
+    window.RW_Async_Init = function(){
+                
+        RW.init({
+            huid: "260506",
+            uid: "235d3ade555f5f6d5e9dad4b7f74f2bc",
+            source: "website",
+            options: {
+                "advanced": {
+                    "layout": {
+                        "align": {
+                            "hor": "center",
+                            "ver": "top"
+                        }
+                    }
+                },
+                "size": "medium",
+                "style": "oxygen",
+                "isDummy": false
+            } 
+        });
+        RW.render();
+    };
+        // Append Rating-Widget JavaScript library.
+    var rw, s = d.getElementsByTagName(e)[0], id = "rw-js",
+        l = d.location, ck = "Y" + t.getFullYear() + 
+        "M" + t.getMonth() + "D" + t.getDate(), p = l.protocol,
+        f = ((l.search.indexOf("DBG=") > -1) ? "" : ".min"),
+        a = ("https:" == p ? "secure." + m + "js/" : "js." + m);
+    if (d.getElementById(id)) return;              
+    rw = d.createElement(e);
+    rw.id = id; rw.async = true; rw.type = "text/javascript";
+    rw.src = p + "//" + a + "external" + f + ".js?ck=" + ck;
+    s.parentNode.insertBefore(rw, s);
+    }(document, new Date(), "script", "rating-widget.com/"));</script>
+	
+  <!-- RATING STAR -->
+
+<!------------READ MORE START-------->
+
+<script type="text/javascript" >
+function addLink() {
+        //Get the selected text and append the extra info
+        var selection = window.getSelection(),
+            pagelink = '<br /><br /> Read more at: ' + document.location.href,
+            copytext = selection + pagelink,
+            newdiv = document.createElement('div');
+
+        //hide the newly created container
+        newdiv.style.position = 'absolute';
+        newdiv.style.left = '-99999px';
+
+        //insert the container, fill it with the extended text, and define the new selection
+        document.body.appendChild(newdiv);
+        newdiv.innerHTML = copytext;
+        selection.selectAllChildren(newdiv);
+
+        window.setTimeout(function () {
+            document.body.removeChild(newdiv);
+        }, 100);
+    }
+
+    document.addEventListener('copy', addLink);
+</script>
+
+<!------------READ MORE END-------->
+
+</body>
+</html>

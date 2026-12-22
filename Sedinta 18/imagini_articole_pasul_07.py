@@ -1,12 +1,5 @@
 """Inserează în articole imaginea publică înaintea optimizării de la pasul 13."""
 
-from pathlib import Path as _PipelinePath
-from os import environ as _pipeline_env
-SCRIPT_DIR = _PipelinePath(__file__).resolve().parent
-SITE_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_SITE_ROOT", str(SCRIPT_DIR.parent / "site")))
-WORK_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_WORK_ROOT", r"C:\Folder1"))
-
-
 import re
 from html import escape
 from pathlib import Path
@@ -15,9 +8,9 @@ from urllib.parse import quote, unquote, urljoin, urlsplit
 from bs4 import BeautifulSoup
 
 
-SITE = Path(str(SITE_ROOT))
-OUTPUT = Path(str(WORK_ROOT / 'fisiere_gata'))
-INPUT = Path(str(WORK_ROOT / 'fisiere_html'))
+SITE = Path(r"E:\Carte\BB\17 - Site Leadership")
+OUTPUT = Path(r"C:\Folder1\fisiere_gata")
+INPUT = Path(r"C:\Folder1\fisiere_html")
 ORIGIN = "https://neculaifantanaru.com/"
 HOSTS = {"neculaifantanaru.com", "www.neculaifantanaru.com"}
 IMAGE_EXTENSIONS = (".jpg", ".jpeg", ".png", ".webp")

@@ -12,12 +12,6 @@ Diferente fata de original:
 Ruleaza inaintea lui fix_schema_org_fisier_curent.py.
 Python 3.10+, doar biblioteca standard.
 """
-
-from pathlib import Path as _PipelinePath
-from os import environ as _pipeline_env
-SCRIPT_DIR = _PipelinePath(__file__).resolve().parent
-WORK_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_WORK_ROOT", r"C:\Folder1"))
-
 import csv
 import datetime as dt
 import html
@@ -34,15 +28,15 @@ except Exception:
 
 # ============================== CONFIGURARE ==============================
 # Folderul in care lucreaza .bat-ul. Toate scripturile din lant scriu aici.
-WORK_FOLDER = str(WORK_ROOT / 'fisiere_gata')
+WORK_FOLDER = r'C:\Folder1\fisiere_gata'
 
 # Unde se copiaza originalele inainte de scriere. Deliberat IN AFARA lui
 # fisiere_gata, ca sa nu ajunga in Principal 2022 odata cu fisierele bune.
 # Gol = fara backup.
-BACKUP_ROOT = str(WORK_ROOT / '_backup_pipeline')
+BACKUP_ROOT = r'C:\Folder1\_backup_pipeline'
 
 # Unde se scrie raportul CSV. Tot in afara lui fisiere_gata.
-REPORT_FOLDER = str(WORK_ROOT / '_rapoarte')
+REPORT_FOLDER = r'C:\Folder1\_rapoarte'
 # =========================================================================
 
 MONTHS = {name: i for i, names in enumerate([
@@ -76,6 +70,9 @@ def transform(source):
         raise ValueError('Trebuie sa existe exact o sectiune STARTDATES inaintea articolului')
     visible = html.unescape(re.sub(r'<[^>]*>', ' ', sections[0]))
     matches = re.findall(r'\bOn\s+([^\W\d_]+)\s+(\d{1,2}),?\s+(\d{4})\b', visible, re.I)
+    matches.extend((month, day, year) for day, month, year in
+        re.findall(r'\b(\d{1,2})\s+([^\W\d_]+)\s+(\d{4})\b', visible, re.I)
+        if month.casefold() in MONTHS)
     if len(matches) != 1:
         raise ValueError('Data vizibila lipseste sau este ambigua')
     month, day, year = matches[0]

@@ -1,0 +1,35 @@
+
+
+
+FIND:
+(?-i:<p class="alertHd">|\G(?!^))(?s:(?!</div></td>).)*?\K(?-i:(<div>))
+Replace With:
+\1\n\t<!-- DESCRIERE WEBINAR -->
+
+FIND:
+(and many more...</p>)
+Replace With:
+\1\n\t<!-- DESCRIERE WEBINAR -->
+
+
+
+
+([\r\n](.+))(<td width="214">)
+Replace With:
+\1<!-- COPERTA START -->\n\2\3
+			  
+		  
+			  si
+			  
+([\r\n](.+))(<td width="459">)
+Replace With:			  
+\1<!-- COPERTA FINAL -->\n\2\3
+
+
+in index.html (nou website parsing final 
+
+
+(<p style="margin-top: 10px;">De asemenea, vei afla:</p>))
+cu
+\1\n\t<!-- DESCRIERE WEBINAR -->
+

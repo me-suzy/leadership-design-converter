@@ -15,12 +15,6 @@ Diferente fata de original:
 Ruleaza dupa sync_article_dates_fisier_curent.py, ultimul din lant.
 Python 3.10+, doar biblioteca standard.
 """
-
-from pathlib import Path as _PipelinePath
-from os import environ as _pipeline_env
-SCRIPT_DIR = _PipelinePath(__file__).resolve().parent
-WORK_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_WORK_ROOT", r"C:\Folder1"))
-
 import csv
 import datetime as dt
 import html as htmllib
@@ -36,9 +30,9 @@ except Exception:
     pass
 
 # ============================== CONFIGURARE ==============================
-WORK_FOLDER = str(WORK_ROOT / 'fisiere_gata')
-BACKUP_ROOT = str(WORK_ROOT / '_backup_pipeline')
-REPORT_FOLDER = str(WORK_ROOT / '_rapoarte')
+WORK_FOLDER = r'C:\Folder1\fisiere_gata'
+BACKUP_ROOT = r'C:\Folder1\_backup_pipeline'
+REPORT_FOLDER = r'C:\Folder1\_rapoarte'
 
 # Limba dupa <html lang>. Daca lipseste, se foloseste prima din lista.
 LANGUAGES = {'ro': 'ro-RO', 'en': 'en-US'}
@@ -97,6 +91,9 @@ def visible_date(source):
         return ''
     text = htmllib.unescape(re.sub(r'<[^>]*>', ' ', sections[0]))
     found = VISIBLE_DATE.findall(text)
+    found.extend((month, day, year) for day, month, year in
+        re.findall(r'\b(\d{1,2})\s+([^\W\d_]+)\s+(\d{4})\b', text, re.I)
+        if month.casefold() in MONTHS)
     if len(found) != 1:
         return ''
     month, day, year = found[0]

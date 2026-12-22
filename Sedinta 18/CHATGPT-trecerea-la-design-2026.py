@@ -1,11 +1,4 @@
 """Optimizează HTML-ul produs de pasul 12 al fluxului RO/EN."""
-
-from pathlib import Path as _PipelinePath
-from os import environ as _pipeline_env
-SCRIPT_DIR = _PipelinePath(__file__).resolve().parent
-SITE_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_SITE_ROOT", str(SCRIPT_DIR.parent / "site")))
-WORK_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_WORK_ROOT", r"C:\Folder1"))
-
 import argparse
 from hashlib import sha256
 from html import escape, unescape
@@ -22,7 +15,7 @@ from PIL import Image
 
 DOMAIN = "neculaifantanaru.com"
 SCRIPT_DIR = Path(__file__).resolve().parent
-SITE = Path(str(SITE_ROOT / 'Principal 2022'))
+SITE = Path(r"E:\Carte\BB\17 - Site Leadership\Principal 2022")
 FLAGS = re.compile(r"<!--\s*FLAGS_1\s*-->.*?<!--\s*FLAGS\s*-->", re.S)
 JSON_LD = re.compile(
     r"""<script\b(?=[^>]*\btype\s*=\s*["']application/ld\+json["'])[^>]*>.*?</script\s*>""",
@@ -317,8 +310,8 @@ def optimize(raw, output, site, lang, loader):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=Path(str(WORK_ROOT / 'fisiere_gata')))
-    parser.add_argument("--input", type=Path, default=Path(str(WORK_ROOT / 'fisiere_html')))
+    parser.add_argument("--output", type=Path, default=Path(r"C:\Folder1\fisiere_gata"))
+    parser.add_argument("--input", type=Path, default=Path(r"C:\Folder1\fisiere_html"))
     parser.add_argument("--site", type=Path, default=SITE)
     parser.add_argument("--lang", choices=("ro", "en"), default=os.environ.get("DESIGN_2026_LANG", "ro"))
     args = parser.parse_args()

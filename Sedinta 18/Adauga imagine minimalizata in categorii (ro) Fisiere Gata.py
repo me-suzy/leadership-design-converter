@@ -1,10 +1,3 @@
-
-from pathlib import Path as _PipelinePath
-from os import environ as _pipeline_env
-SCRIPT_DIR = _PipelinePath(__file__).resolve().parent
-SITE_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_SITE_ROOT", str(SCRIPT_DIR.parent / "site")))
-WORK_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_WORK_ROOT", r"C:\Folder1"))
-
 import os
 from html import escape
 from pathlib import Path
@@ -183,7 +176,7 @@ def process_html_file(file_path, priority_folder, individual_files_folder, base_
         original_content = content
         source_images = {}
         if Path(file_path).name == "python-scripts-examples.html":
-            source = Path(str(WORK_ROOT / 'fisiere_html')) / Path(file_path).name
+            source = Path(r"C:\Folder1\fisiere_html") / Path(file_path).name
             if source.is_file():
                 source_page = BeautifulSoup(source.read_text(encoding="utf-8-sig"), "html.parser")
                 for image in source_page.select('a[href] > img[src*="python-scripts-examples-ro-thumb.jpg"]'):
@@ -277,8 +270,8 @@ def process_html_file(file_path, priority_folder, individual_files_folder, base_
                 category_url = category_link.get('href') if category_link else ""
 
                 # Autorul
-                author_elem = article.find('span', id='hidden2')
-                author = author_elem.get_text(strip=True).replace('by ', '') if author_elem else "Neculai Fantanaru"
+                author_elem = article.select_one('span.meta-author, span#hidden2')
+                author = author_elem.get_text(strip=True).removeprefix('by ').removeprefix('de ') if author_elem else "Neculai Fantanaru"
 
                 # Descrierea din articol curent (din categoria)
                 desc_p = article.find('p', class_='mb-35px')
@@ -357,10 +350,10 @@ def process_html_file(file_path, priority_folder, individual_files_folder, base_
                         <div class="article-spacing"></div>
                         <div class="blog-post d-flex align-items-center flex-wrap">
                             <i class="fa fa-calendar mx-1"></i>
-                            <time datetime="{date.split()[-1]}" class="color-black">{date}, in</time>
+                            <time datetime="{date.split()[-1]}" class="color-black">{date}, în</time>
                             <a href="{category_url}" class="color-green font-weight-600 mx-1">{category}</a>
                         </div>
-                        <div class="author-info color-black">by {author}</div>
+                        <div class="author-info color-black">de {author}</div>
                     </div>
                 </div>
                 <div class="article-body">
@@ -368,7 +361,7 @@ def process_html_file(file_path, priority_folder, individual_files_folder, base_
                     <div class="article-spacing"></div>
                     <p class="color-grey line-height-25px">{description}</p>
                     <a href="{url}" class="btn-setting color-black btn-hvr-up btn-blue btn-hvr-pink">
-                        read more<span class="sr-only"> despre {title}</span>
+                        Citește mai departe<span class="sr-only"> despre {title}</span>
                     </a>
                 </div>
             </div>
@@ -380,11 +373,11 @@ def process_html_file(file_path, priority_folder, individual_files_folder, base_
                 <p class="color-grey line-height-25px mobile-lead">{description}</p>
                 <div class="blog-post mobile-date">
                     <i class="fa fa-calendar mx-1"></i>
-                    <time datetime="{date.split()[-1]}" class="color-black">{date}, in</time>
+                    <time datetime="{date.split()[-1]}" class="color-black">{date}, în</time>
                     <a href="{category_url}" class="color-green font-weight-600 mx-1">{category}</a>
                 </div>
                 <a href="{url}" class="btn-setting color-black btn-hvr-up btn-blue btn-hvr-pink mobile-read-more">
-                    Read More<span class="sr-only"> despre {title}</span>
+                    Citește mai departe<span class="sr-only"> despre {title}</span>
                 </a>
             </div>
         </div>
@@ -447,8 +440,8 @@ def main():
     ]
 
     # Căile folderelor pentru versiunea română
-    priority_folder = str(WORK_ROOT / 'fisiere_gata')                                  # Fișierele categorii
-    individual_files_folder = str(SITE_ROOT / 'Principal 2022' / 'ro')  # Fișierele individuale pentru imagini/lead
+    priority_folder = r"c:\Folder1\fisiere_gata"                                  # Fișierele categorii
+    individual_files_folder = r"e:\Carte\BB\17 - Site Leadership\Principal 2022\ro"  # Fișierele individuale pentru imagini/lead
 
     print("Începe procesarea cu căutare DOAR în foldere locale (versiunea română)...")
     print(f"Folder prioritar (categorii): {priority_folder}")

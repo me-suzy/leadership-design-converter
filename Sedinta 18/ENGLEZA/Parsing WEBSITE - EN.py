@@ -1,13 +1,6 @@
-
-from pathlib import Path as _PipelinePath
-from os import environ as _pipeline_env
-SCRIPT_DIR = _PipelinePath(__file__).resolve().parent
-SHARED_DIR = SCRIPT_DIR.parent if SCRIPT_DIR.name == "ENGLEZA" else SCRIPT_DIR
-SITE_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_SITE_ROOT", str(SCRIPT_DIR.parent / "site")))
-WORK_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_WORK_ROOT", r"C:\Folder1"))
-
 import os
 from pathlib import Path
+from legacy_webinar import convert_legacy_webinar
 import re
 import sys
 
@@ -148,7 +141,7 @@ def eroare(cale_fisier_html, text):
 
 
 # Folderul cu sursele vechi (RO si EN), folosit pentru a verifica perechile RO <-> EN din steaguri
-PRINCIPAL_ROOT = str(SITE_ROOT / 'Principal')
+PRINCIPAL_ROOT = r"e:\Carte\BB\17 - Site Leadership\Principal"
 _STEAGURI_CACHE = {}
 
 
@@ -706,7 +699,7 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
     articol_categorie = re.findall(articol_categorie_pattern, text_html)
     if len(articol_categorie) != 0:
         # === citire fisier model - index2.html ===
-        text_html_model = read_text_from_file(str(SCRIPT_DIR.joinpath('index2.html')))
+        text_html_model = read_text_from_file("e:\\Carte\\BB\\17 - Site Leadership\\alte\\Ionel Balauta\\Aryeht\\Task 1 - Traduce tot site-ul\\Doar Google Web\\Andreea\\Meditatii\\Sedinta 18\\ENGLEZA\\index2.html")
         articol_categorie = articol_categorie[0]
         # Verifică dacă există <td width="\d+"><span class="den_articol"> in fisierul vechi
         width_pattern = re.compile(r'<td width="\d+"><span class="den_articol">')
@@ -774,7 +767,7 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
         if len(articol_categorie_index2) != 0:
             articol_categorie_index2 = articol_categorie_index2[0] # trebuie inlocuit cu toate categoriile din fisierul original
             # citire template pentru categorie din index2.html
-            template_categorie = read_text_from_file(str(SHARED_DIR / 'template_categorie.txt'))
+            template_categorie = read_text_from_file("C:\\Folder1\\template_categorie.txt")
 
             # h3 => title + description
             h3_pattern = re.compile(r'<h3 class="font-weight-normal" itemprop="name"><a href=\"(.*?)\" class="color-black">(.*?)</a></h3>')
@@ -1045,13 +1038,15 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
             print("Nu exista articol categorie in index2.html")
     else:
         # === citire fisier model - index.html ===
-        text_html_model = read_text_from_file(str(SCRIPT_DIR.joinpath('index.html')))
+        text_html_model = read_text_from_file("e:\\Carte\\BB\\17 - Site Leadership\\alte\\Ionel Balauta\\Aryeht\\Task 1 - Traduce tot site-ul\\Doar Google Web\\Andreea\\Meditatii\\Sedinta 18\\ENGLEZA\\index.html")
         # ARTICOL START - FINAL
         articol_pattern = re.compile(r'<!-- ARTICOL START -->([\s\S]*?)<!-- ARTICOL FINAL -->[\s\S]*?')
         text_articol = re.findall(articol_pattern, text_html)
         text_articol_model = re.findall(articol_pattern, text_html_model)
         if len(text_articol) != 0 and len(text_articol_model) != 0:
             text_articol = text_articol[0]
+            if '<!-- COPERTA START -->' in text_articol and '<h1 class="den_webinar"' in text_articol:
+                text_articol = convert_legacy_webinar(text_articol)
             text_articol_model = text_articol_model[0]
             text_html_model_1 = text_html_model.replace(text_articol_model, text_articol)
             final_text = text_html_model_1
@@ -1133,7 +1128,10 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
 
         if '<section class="webinar-content">' in text_articol:
             title = re.search(r'<h1 class="den_webinar"[^>]*>(.*?)</h1>', text_articol).group(1)
-            date = re.search(r'<p class="alertHd">The summary of presentation from (.*?)</p>', text_articol).group(1)
+            date = re.search(
+                r'<p class="alertHd">(?:The summary of presentation|Recording of the presentation) from (.*?)</p>',
+                text_articol,
+            ).group(1)
             date = f"On {date}"
             is_webinar_index = os.path.basename(cale_fisier_html) == 'webinars.html'
             body = re.sub(r'<h1 class="den_webinar"([^>]*)>(.*?)</h1>',
@@ -1385,7 +1383,7 @@ def creare_fisiere_html(cale_folder_html, cale_fisiere_gata):
         sys.exit(1)  # .bat-ul scrie eroarea in errors_*.log
 
 def main():
-    creare_fisiere_html(str(WORK_ROOT / 'fisiere_html'), str(WORK_ROOT / 'fisiere_gata'))
+    creare_fisiere_html("C:\\Folder1\\fisiere_html", "C:\\Folder1\\fisiere_gata")
 
 if __name__ == '__main__':
     main()

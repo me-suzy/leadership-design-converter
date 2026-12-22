@@ -1,9 +1,3 @@
-
-from pathlib import Path as _PipelinePath
-from os import environ as _pipeline_env
-SCRIPT_DIR = _PipelinePath(__file__).resolve().parent
-WORK_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_WORK_ROOT", r"C:\Folder1"))
-
 import os
 import re
 from datetime import datetime
@@ -16,6 +10,15 @@ months_ro_to_en = {
 }
 
 def extract_date(content):
+    section = re.search(r'<!--STARTDATES-->(.*?)<!--FINNISHDATES-->', content, re.S)
+    if section:
+        date_ro = re.search(r'\b(\d{1,2})\s+(\w+)\s+(\d{4})\b', section[1])
+        if date_ro and date_ro[2].lower() in months_ro_to_en:
+            month = list(months_ro_to_en).index(date_ro[2].lower()) + 1
+            try:
+                return datetime(int(date_ro[3]), month, int(date_ro[1])).date().isoformat()
+            except ValueError:
+                return None
     date_match = re.search(r'On (\w+ \d+, \d{4})', content)
     if date_match:
         date_str = date_match.group(1)
@@ -411,7 +414,7 @@ def process_html_file_smart(file_path):
         return "error"
 
 # === MAIN ===
-input_dir = str(WORK_ROOT / 'fisiere_gata')
+input_dir = 'c:\\Folder1\\fisiere_gata'
 
 files_updated = []
 files_no_changes = []

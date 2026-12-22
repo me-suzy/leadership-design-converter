@@ -18,7 +18,18 @@ body {
 
 @media (max-width: 767px) {
     body {
-        background-size: 100vw auto;
+        background-image: none;
+    }
+
+    #home.home-banner {
+        background-color: #f7f7f7;
+        background-image:
+            url(../img/bg-768.webp),
+            conic-gradient(from 224deg at 100% 25%, #f31b34 0 91deg, transparent 91deg),
+            conic-gradient(from 44deg at 0 75%, #f31b34 0 91deg, transparent 91deg);
+        background-position: center, left top, right bottom;
+        background-size: 100% 100%, 18% 60%, 25% 80%;
+        background-repeat: no-repeat;
     }
     
     #home.home-banner .container {
@@ -37,12 +48,6 @@ body {
     
     #home.home-banner p {
         font-size: 13px;
-    }
-}
-
-@media (max-width: 767px) {
-    body {
-        background-size: 100vw 25vh;
     }
 }
 
@@ -143,4 +148,3 @@ p:not(.categories-container p), .text_obisnuit, .text_obisnuit2 {
     content: "\f0e0";
 }
 @media (max-width: 1440px) { body { background-image: url(../img/bg-1440.webp); } }
-@media (max-width: 767px) { body { background-image: url(../img/bg-768.webp); } }

@@ -1,9 +1,3 @@
-
-from pathlib import Path as _PipelinePath
-from os import environ as _pipeline_env
-SCRIPT_DIR = _PipelinePath(__file__).resolve().parent
-WORK_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_WORK_ROOT", r"C:\Folder1"))
-
 import os
 import re
 import sys
@@ -21,6 +15,8 @@ def update_html_file(file_path):
     with open(file_path, 'r', encoding='utf-8') as file:
         content = file.read()
 
+    english = bool(re.search(r"""<html\b[^>]*\blang=["']en(?:-[\w-]+)?["']""", content, re.I))
+    prefix, byline, about = ('in', 'by', 'about') if english else ('în', 'de', 'despre')
     # Găsește secțiunea între ARTICOL START și ARTICOL FINAL
     pattern = r'(<!-- ARTICOL START -->.*?<!-- ARTICOL FINAL -->)'
     main_section = re.search(pattern, content, re.DOTALL)
@@ -54,14 +50,14 @@ def update_html_file(file_path):
                 <!--STARTDATES-->
                 <i class="fa fa-calendar mx-1"></i>
                 <time datetime="{date_match.group(1).split()[-1]}" class="color-black">{date_match.group(1)}</time>
-                <div class="color-black mt-lg-0" id="hidden">, in</div>
-                <a href="{category_match.group(1)}" title="{category_match.group(2)}" class="color-green font-weight-600 mx-1" id="hidden">{category_match.group(3)}</a>
-                <span id="hidden2" class="color-black mr-2 mt-lg-0">by Neculai Fantanaru</span>
+                <div class="color-black mt-lg-0 meta-prefix">, {prefix}</div>
+                <a href="{category_match.group(1)}" title="{category_match.group(2)}" class="color-green font-weight-600 mx-1 meta-category">{category_match.group(3)}</a>
+                <span class="meta-author color-black mr-2 mt-lg-0">{byline} Neculai Fantanaru</span>
                 <!--FINNISHDATES-->
             </div>
             <p class="mb-35px color-grey line-height-25px">{description_match.group(1)}</p>
             <a href="{read_more_match.group(1)}" class="btn-setting color-black btn-hvr-up btn-blue btn-hvr-pink">
-                {read_more_match.group(2)}<span class="sr-only"> despre {title_match.group(2)}</span>
+                {read_more_match.group(2)}<span class="sr-only"> {about} {title_match.group(2)}</span>
             </a>
         </div>
     </div>
@@ -151,7 +147,7 @@ html_files = [
 
 # Procesează fiecare fișier
 for file_name in html_files:
-    file_path = os.path.join(str(WORK_ROOT / 'fisiere_gata'), file_name)
+    file_path = os.path.join(r'c:\Folder1\fisiere_gata', file_name)
     if os.path.exists(file_path):
         if update_html_file(file_path):
             print(f"Actualizat: {file_name}")

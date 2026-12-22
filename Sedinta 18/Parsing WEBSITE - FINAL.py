@@ -1,11 +1,3 @@
-
-from pathlib import Path as _PipelinePath
-from os import environ as _pipeline_env
-SCRIPT_DIR = _PipelinePath(__file__).resolve().parent
-SHARED_DIR = SCRIPT_DIR.parent if SCRIPT_DIR.name == "ENGLEZA" else SCRIPT_DIR
-SITE_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_SITE_ROOT", str(SCRIPT_DIR.parent / "site")))
-WORK_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_WORK_ROOT", r"C:\Folder1"))
-
 import os
 import re
 import sys
@@ -147,7 +139,7 @@ def eroare(cale_fisier_html, text):
 
 
 # Folderul cu sursele vechi (RO si EN), folosit pentru a verifica perechile RO <-> EN din steaguri
-PRINCIPAL_ROOT = str(SITE_ROOT / 'Principal')
+PRINCIPAL_ROOT = r"e:\Carte\BB\17 - Site Leadership\Principal"
 _STEAGURI_CACHE = {}
 
 
@@ -696,7 +688,7 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
     articol_categorie = re.findall(articol_categorie_pattern, text_html)
     if len(articol_categorie) != 0:
         # === citire fisier model - index2.html ===
-        text_html_model = read_text_from_file(str(SCRIPT_DIR.joinpath('index2.html')))
+        text_html_model = read_text_from_file("e:\\Carte\\BB\\17 - Site Leadership\\alte\\Ionel Balauta\\Aryeht\\Task 1 - Traduce tot site-ul\\Doar Google Web\\Andreea\\Meditatii\\Sedinta 18\\index2.html")
         articol_categorie = articol_categorie[0]
         # Verifică dacă există <td width="\d+"><span class="den_articol"> in fisierul vechi
         width_pattern = re.compile(r'<td width="\d+"><span class="den_articol">')
@@ -766,7 +758,7 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
         if len(articol_categorie_index2) != 0:
             articol_categorie_index2 = articol_categorie_index2[0]  # trebuie inlocuit cu toate categoriile din fisierul original
             # citire template pentru categorie din index2.html
-            template_categorie = read_text_from_file(str(SHARED_DIR / 'template_categorie.txt'))
+            template_categorie = read_text_from_file("C:\\Folder1\\template_categorie.txt")
 
             # h3 => title + description
             h3_pattern = re.compile(r'<h3 class="font-weight-normal" itemprop="name"><a href=\"(.*?)\" class="color-black">(.*?)</a></h3>')
@@ -863,6 +855,22 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
 
             text_html_model = text_html_model.replace(articol_categorie_index2, final_text)
             final_text = text_html_model
+            # Titlul categoriei și imaginea primului articol sunt specifice paginii.
+            final_text = re.sub(r'(<h1 class="custom-h1 category-title">).*?(</h1>)',
+                lambda m: m[1] + categ_date_link_title_desc[0][3].strip() + m[2], final_text, count=1)
+            first_file = os.path.join(os.path.dirname(cale_fisier_html), os.path.basename(categ_link_title[0][0]))
+            source = read_text_from_file(first_file) if os.path.isfile(first_file) else text_html
+            for key in ('image', 'image:width', 'image:height'):
+                pattern = r'<meta property="og:' + key + r'" content="([^"]+)"'
+                value = re.search(pattern, source)
+                current = re.search(pattern, final_text)
+                if value and current:
+                    if key == 'image':
+                        final_text = final_text.replace(current[1], value[1])
+                    else:
+                        dimension = key.split(':')[1]
+                        final_text = final_text.replace(current[0], value[0], 1).replace(
+                            f'<Attribute name="{dimension}" value="{current[1]}"', f'<Attribute name="{dimension}" value="{value[1]}"', 1)
 
             # schimbare CATEGORIES index2
             # preluare lista fisier html
@@ -879,7 +887,7 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
                     categories = re.findall(categories_pattern, final_text)
                     if len(categories) != 0:
                         categories_section = categories[0]
-                        template_category = read_text_from_file(str(SHARED_DIR / 'category-name.txt'))
+                        template_category = read_text_from_file('C:\\Folder1\\category-name.txt')
 
                         # Match complete div blocks - pattern matches from <div class="categories-name"> to its closing </div>
                         # The pattern uses non-greedy match but ensures we get the complete block by matching until </div> followed by newline or next <div
@@ -1121,7 +1129,7 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
             print("Soluție: copiază acest bloc dintr-un index2.html funcțional (site nou) și asigură-te că markerii de comentariu sunt identici.")
     else:
         # === citire fisier model - index.html ===
-        text_html_model = read_text_from_file(str(SCRIPT_DIR.joinpath('index.html')))
+        text_html_model = read_text_from_file("e:\\Carte\\BB\\17 - Site Leadership\\alte\\Ionel Balauta\\Aryeht\\Task 1 - Traduce tot site-ul\\Doar Google Web\\Andreea\\Meditatii\\Sedinta 18\\index.html")
         # ARTICOL START - FINAL
         articol_pattern = re.compile(r'<!-- ARTICOL START -->([\s\S]*?)<!-- ARTICOL FINAL -->[\s\S]*?')
         text_articol = re.findall(articol_pattern, text_html)
@@ -1218,14 +1226,14 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
                           text_articol, count=1)
             final_text = text_html_model_4.replace(text_articol, body, 1)
             final_text = re.sub(
-                r'(<h3 class="font-weight-normal" itemprop="name"><a[^>]*>).*?(</a></h3>)',
+                r'(<h1 class="custom-h1" itemprop="name">).*?(</h1>)',
                 lambda m: m[1] + ('Webinarii' if is_webinar_index else title) + m[2], final_text, count=1)
             final_text = re.sub(
                 r'(<!--STARTDATES-->.*?<a[^>]*>).*?(</a>)',
                 lambda m: m[1] + date + m[2], final_text, count=1, flags=re.S)
             final_text = re.sub(
-                r'<a href="[^"]*" title="[^"]*" class="color-green font-weight-600 mx-1" id="hidden">[^<]*</a>',
-                '<a href="webinarii.html" title="Webinarii" class="color-green font-weight-600 mx-1" id="hidden">Webinarii</a>',
+                r'<a href="[^"]*" title="[^"]*" class="color-green font-weight-600 mx-1 meta-category">[^<]*</a>',
+                '<a href="webinarii.html" title="Webinarii" class="color-green font-weight-600 mx-1 meta-category">Webinarii</a>',
                 final_text, count=1)
             final_text = re.sub(
                 r'<meta property="og:image(?::(?:width|height))?"[^>]*>\s*', '', final_text)
@@ -1258,7 +1266,7 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
             article_title = re.findall(article_title_pattern, text_articol_model_old)
             if len(article_title) != 0:
                 article_title = article_title[0]
-                h3_title_pattern = re.compile(r'<h3 class="font-weight-normal" itemprop="name"><a href="javascript:void\(0\)" class="color-black">(.*?)</a></h3>')   # site nou
+                h3_title_pattern = re.compile(r'<h1 class="custom-h1" itemprop="name">(.*?)</h1>')
                 h3_title = re.findall(h3_title_pattern, text_html_model_5)
                 if len(h3_title) != 0:
                     h3_title = h3_title[0]
@@ -1266,8 +1274,7 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
                     final_text = text_html_model_6
                 else:
                     print("No h3 title.")
-                    print("Problema: în index.html (site nou) lipsește titlul în <h3 class=\"font-weight-normal\" ...> sau structura lui este diferită.")
-                    print("Soluție: verifică <h3> din model și aliniază-l la structura așteptată (cu <a href=\"javascript:void(0)\" class=\"color-black\">...).")
+                    print("În index.html lipsește titlul h1.custom-h1 cu itemprop=name.")
             else:
                 print("Nu gaseste titlul articolului in tagul H3.")
                 print("Problema: în articolul vechi nu există <h1 class=\"den_articol\" itemprop=\"name\">Titlu</h1>.")
@@ -1306,7 +1313,7 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
                 print("Soluție: verifică și completează manual data în structura așteptată.")
 
             # schimbare SECTION
-            section_pattern_model = re.compile(r'<a href=\"(.*?)\" title=\"(.*?)\" class="color-green font-weight-600 mx-1" id="hidden">(.*?)</a>')
+            section_pattern_model = re.compile(r'<a href=\"(.*?)\" title=\"(.*?)\" class="color-green font-weight-600 mx-1 meta-category">(.*?)</a>')
             section_model = re.findall(section_pattern_model, text_html_model_7) #  VEZI ca ai un Spatiu GOL la DATA, sau Incerci sa rulezi codul dintr-o pagina aflata in Principal 2022, in loc de pagin din Website Vechi
        # daca da aici eroare, inseamna ca nu ai pus unde trebuie  <!--STARTDATES--><!--FINNISHDATES-->
             # print(section_model)
@@ -1316,9 +1323,10 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
                 section = re.findall(section_pattern, text_articol_model_old)
                 if len(section) != 0:
                     section = section[0]
-                    text_html_model_8 = text_html_model_7.replace(section_model[0], section[0])
-                    text_html_model_9 = text_html_model_8.replace(section_model[1], section[1])
-                    text_html_model_10 = text_html_model_9.replace(section_model[2], section[2])
+                    # Limitează înlocuirea la linkul articolului, fără a modifica meniul.
+                    text_html_model_10 = section_pattern_model.sub(
+                        lambda m: f'<a href="{section[0]}" title="{section[1]}" class="color-green font-weight-600 mx-1 meta-category">{section[2].strip()}</a>',
+                        text_html_model_7, count=1)
                     final_text = text_html_model_10
                 else:
                     print("No section.")
@@ -1342,7 +1350,7 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
                 categories = re.findall(categories_pattern, final_text)
                 if len(categories) != 0:
                     categories_section = categories[0]
-                    template_category = read_text_from_file(str(SHARED_DIR / 'category-name.txt'))
+                    template_category = read_text_from_file('C:\\Folder1\\category-name.txt')
 
                     # Match complete div blocks - pattern matches from <div class="categories-name"> to its closing </div>
                     # The pattern uses non-greedy match but ensures we get the complete block by matching until </div> followed by newline or next <div
@@ -1439,10 +1447,10 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
                     links_model = re.findall(links_pattern_model, flags_model)
                     # print(links_model)
                     if len(links_model) != 0:
-                        for original_link, model_link in zip(links, links_model):
-                            # print(links[i], links_model[i])
-                            text_html_model_15 = text_html_model_15.replace(model_link, original_link) # FACE REPLACE
-                            final_text = text_html_model_15
+                        targets = iter(links)
+                        new_flags = links_pattern_model.sub(
+                            lambda m: m[0].replace(m[1], next(targets, m[1])), flags_model)
+                        final_text = text_html_model_15 = final_text.replace(flags_model, new_flags, 1)
                     else:
                         print("Fara links in flags model")
                 else:
@@ -1460,7 +1468,9 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
             stars_php = stars_php[0]
             if len(stars_php_model) != 0:
                 stars_php_model = stars_php_model[0]
-                text_html_model_16 = text_html_model_15.replace(stars_php_model, stars_php) # FACE REPLACE
+                text_html_model_16 = text_html_model_15.replace(
+                        '$item_id = ' + stars_php_model + ';', '$item_id = ' + stars_php + ';', 1
+                    ).replace('rw-urid-' + stars_php_model + '"', 'rw-urid-' + stars_php + '"', 1)
                 final_text = text_html_model_16
             else:
                 print("No stars fisier model")
@@ -1470,7 +1480,30 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
         # ULTIMELE ARTICOLE - PĂSTREAZĂ TEMPLATE-UL DIN INDEX.HTML
         print("Template-ul 'Recent Post' din index.html păstrat cu articolele predefinite.")
 
+    if not articol_categorie and 'class="rw-ui-container' in final_text:
+        # Preia imaginea articolului înainte de generarea miniaturilor.
+        for key in ('image', 'image:width', 'image:height'):
+            pattern = r'<meta property="og:' + key + r'" content="([^"]+)"'
+            original = re.search(pattern, text_html)
+            model = re.search(pattern, final_text)
+            if original and model:
+                if key == 'image':
+                    head, sep, body = final_text.partition('</head>')
+                    final_text = head.replace(model[1], original[1]) + sep + body
+                else:
+                    dim = key.split(':')[1]
+                    final_text = final_text.replace(model[0], original[0], 1).replace(
+                        f'<Attribute name="{dim}" value="{model[1]}"', f'<Attribute name="{dim}" value="{original[1]}"', 1)
     final_text = curata_titlu(final_text, os.path.basename(cale_fisier_html))
+    # Fragmentul extern template_categorie.txt folosește încă marcajele vechi.
+    def localizeaza_meta(match):
+        bloc = match[0].replace('mt-lg-0" id="hidden">, in', 'mt-lg-0 meta-prefix">, în')
+        bloc = bloc.replace('mx-1" id="hidden"', 'mx-1 meta-category"')
+        bloc = bloc.replace('id="hidden2" class="color-black', 'class="meta-author color-black')
+        bloc = bloc.replace('>by Neculai Fantanaru<', '>de Neculai Fantanaru<')
+        return re.sub(r'>On (\w+) (\d+), (\d{4})<', lambda m: f'>{m[2]} {m[1].lower()} {m[3]}<', bloc)
+    final_text = re.sub(r'<!--STARTDATES-->.*?<!--FINNISHDATES-->', localizeaza_meta, final_text, flags=re.S)
+    final_text = final_text.replace('btn-hvr-pink">read more</a>', 'btn-hvr-pink">Citește mai departe</a>')
     file_path = cale_fisiere_gata + "\\" + os.path.basename(cale_fisier_html)
     write_to_file(final_text, file_path)
     print("Scriere efectuata cu succes.")
@@ -1563,7 +1596,7 @@ def creare_fisiere_html(cale_folder_html, cale_fisiere_gata):
         sys.exit(1)  # .bat-ul scrie eroarea in errors_*.log
 
 def main():
-    creare_fisiere_html(str(WORK_ROOT / 'fisiere_html'), str(WORK_ROOT / 'fisiere_gata'))
+    creare_fisiere_html("C:\\Folder1\\fisiere_html", "C:\\Folder1\\fisiere_gata")
 
 if __name__ == '__main__':
     main()

@@ -2,18 +2,13 @@
 chcp 65001 >nul
 setlocal enabledelayedexpansion
 echo Pornirea scripturilor Python...
-if not defined WEBSITE_CONVERTER_PYTHON set "WEBSITE_CONVERTER_PYTHON=python"
-if not defined WEBSITE_WORK_ROOT set "WEBSITE_WORK_ROOT=C:\Folder1"
-if not defined WEBSITE_SITE_ROOT set "WEBSITE_SITE_ROOT=%~dp0..\..\site"
-set "PYTHON_PATH=%WEBSITE_CONVERTER_PYTHON%"
-if not exist "%WEBSITE_WORK_ROOT%\fisiere_html" mkdir "%WEBSITE_WORK_ROOT%\fisiere_html"
-if not exist "%WEBSITE_WORK_ROOT%\fisiere_gata" mkdir "%WEBSITE_WORK_ROOT%\fisiere_gata"
+set PYTHON_PATH=c:\Users\necul\AppData\Local\Programs\Python\Python312\python.exe
 :: Diacriticele din output-ul scripturilor nu mai dau eroare cand output-ul merge in fisier
 set PYTHONIOENCODING=utf-8
-set LOG_FILE=%WEBSITE_WORK_ROOT%\fisiere_gata\errors.log
+set LOG_FILE=C:\Folder1\fisiere_gata\errors.log
 :: Data/ora independenta de setarile regionale Windows (ex. 20261026_181218)
 for /f %%a in ('powershell -NoProfile -Command "Get-Date -Format yyyyMMdd_HHmmss"') do set TIMESTAMP=%%a
-set NEW_LOG_FILE=%WEBSITE_WORK_ROOT%\fisiere_gata\errors_%TIMESTAMP%.log
+set NEW_LOG_FILE=C:\Folder1\fisiere_gata\errors_%TIMESTAMP%.log
 set OUT_TMP=%TEMP%\bebe_output_%TIMESTAMP%.txt
 echo Logfile: %NEW_LOG_FILE% > "%NEW_LOG_FILE%"
 echo Pornit: %DATE% %TIME% >> "%NEW_LOG_FILE%"

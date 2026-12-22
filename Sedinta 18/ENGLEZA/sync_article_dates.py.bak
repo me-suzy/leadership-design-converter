@@ -1,0 +1,130 @@
+"""Synchronize article JSON-LD dates with the visible STARTDATES date.
+
+Preview by default. Use --apply to write with backups. Listing pages are skipped.
+Python 3.10+, standard library only.
+"""
+import argparse
+import csv
+import datetime as dt
+import html
+import json
+from pathlib import Path
+import re
+import shutil
+
+DEFAULT_ROOT = Path(r'E:\Carte\BB\17 - Site Leadership\Principal 2022\ro')
+MONTHS = {name: i for i, names in enumerate([
+    ('ianuarie', 'january'), ('februarie', 'february'), ('martie', 'march'),
+    ('aprilie', 'april'), ('mai', 'may'), ('iunie', 'june'), ('iulie', 'july'),
+    ('august',), ('septembrie', 'september'), ('octombrie', 'october'),
+    ('noiembrie', 'november'), ('decembrie', 'december')], 1) for name in names}
+SCRIPTS = re.compile(r'(<script\b[^>]*\btype\s*=\s*[\'"]application/ld\+json[\'"][^>]*>)(.*?)(</script\s*>)', re.I | re.S)
+DATES = re.compile(r'("(datePublished|dateModified)"\s*:\s*")([^"\\]*)(")')
+
+
+def transform(source):
+    marker = re.search(r'<!--\s*ARTICOL START\s*-->', source, re.I)
+    if not marker:
+        return source, 'skipped', 'Lipsește markerul ARTICOL START', ''
+    opening = re.sub(r'<!--.*?-->', '', source[marker.end():], flags=re.S).lstrip()
+    first_tag = re.match(r'<[^>]+>', opening)
+    tag = first_tag.group() if first_tag else ''
+    if re.search(r'<article\b', tag, re.I):
+        return source, 'listing', 'Categorie/index: data paginii nu se deduce din rezumate', ''
+    if not re.search(r'\bitemprop\s*=\s*[\'"]articleBody[\'"]', tag, re.I):
+        return source, 'skipped', 'Structură de pagină nerecunoscută', ''
+
+    sections = re.findall(r'<!--\s*STARTDATES\s*-->(.*?)<!--\s*(?:FINNISH|FINISH|END)DATES\s*-->', source[:marker.start()], re.I | re.S)
+    if len(sections) != 1:
+        raise ValueError('Trebuie să existe exact o secțiune STARTDATES înaintea articolului')
+    visible = html.unescape(re.sub(r'<[^>]*>', ' ', sections[0]))
+    matches = re.findall(r'\bOn\s+([^\W\d_]+)\s+(\d{1,2}),?\s+(\d{4})\b', visible, re.I)
+    if len(matches) != 1:
+        raise ValueError('Data vizibilă lipsește sau este ambiguă')
+    month, day, year = matches[0]
+    if month.casefold() not in MONTHS:
+        raise ValueError('Lună necunoscută: ' + month)
+    date = dt.date(int(year), MONTHS[month.casefold()], int(day)).isoformat()
+    edits = []
+    targets = 0
+
+    def update(match):
+        nonlocal targets
+        body = match[2]
+        data = json.loads(body)
+        if not isinstance(data, dict):
+            return match[0]
+        types = data.get('@type', [])
+        if isinstance(types, str):
+            types = [types]
+        if not any(t in ('Article', 'BlogPosting', 'NewsArticle') for t in types):
+            return match[0]
+        targets += 1
+        fields = list(DATES.finditer(body))
+        # Refuse nested/duplicate date properties rather than touching another entity.
+        if len(fields) != 2 or {f[2] for f in fields} != {'datePublished', 'dateModified'}:
+            raise ValueError('JSON-LD: lipsesc datele sau există date imbricate/duplicate; verificare manuală')
+        if not all(isinstance(data.get(key), str) for key in ('datePublished', 'dateModified')):
+            raise ValueError('Datele nu sunt proprietăți directe ale articolului JSON-LD')
+        for key in ('datePublished', 'dateModified'):
+            if data[key] != date:
+                edits.append(f'{key}: {data[key]} -> {date}')
+        replacement = DATES.sub(lambda m: m[1] + date + m[4], body)
+        json.loads(replacement)
+        return match[1] + replacement + match[3]
+
+    result = SCRIPTS.sub(update, source)
+    if not targets:
+        raise ValueError('Nu există un obiect JSON-LD Article/BlogPosting simplu; verificare manuală')
+    return result, 'changed' if result != source else 'unchanged', '; '.join(edits), date
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('folder', nargs='?', type=Path, default=DEFAULT_ROOT)
+    parser.add_argument('--apply', action='store_true', help='Scrie modificările și creează backup')
+    parser.add_argument('--recursive', action='store_true', help='Include subfolderele; implicit doar folderul indicat')
+    parser.add_argument('--report', type=Path, default=Path('article-dates-report.csv'))
+    args = parser.parse_args()
+    root = args.folder.resolve(strict=True)
+    stamp = dt.datetime.now().strftime('%Y%m%d-%H%M%S-%f')
+    backup = root / ('_date_backups_' + stamp)
+    files = sorted(p for p in (root.rglob('*') if args.recursive else root.iterdir())
+                   if p.is_file() and p.suffix.lower() in ('.html', '.htm')
+                   and not any(part.startswith('_date_backups_') for part in p.relative_to(root).parts))
+    rows = []
+    for path in files:
+        try:
+            original = path.read_bytes()
+            # Preserve BOM, line endings and all original bytes outside edited ASCII dates.
+            source = original.decode('utf-8', errors='surrogateescape')
+            result, status, detail, date = transform(source)
+            if status == 'changed' and args.apply:
+                if path.read_bytes() != original:
+                    raise ValueError('Fișier modificat în timpul verificării')
+                destination = backup / path.relative_to(root)
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(path, destination)
+                temporary = path.with_name(path.name + '.' + stamp + '.tmp')
+                try:
+                    temporary.write_bytes(result.encode('utf-8', errors='surrogateescape'))
+                    temporary.replace(path)
+                finally:
+                    temporary.unlink(missing_ok=True)
+            rows.append((str(path), status, date, detail))
+        except Exception as exc:
+            rows.append((str(path), 'error', '', str(exc)))
+    args.report.parent.mkdir(parents=True, exist_ok=True)
+    with args.report.open('w', encoding='utf-8-sig', newline='') as output:
+        writer = csv.writer(output)
+        writer.writerow(('file', 'status', 'date', 'details'))
+        writer.writerows(rows)
+    counts = {status: sum(r[1] == status for r in rows) for status in sorted({r[1] for r in rows})}
+    print(('APPLY' if args.apply else 'PREVIEW (HTML unchanged)'), counts)
+    print('Report:', args.report.resolve())
+    if backup.exists():
+        print('Backup:', backup)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,10 +1,3 @@
-
-from pathlib import Path as _PipelinePath
-from os import environ as _pipeline_env
-SCRIPT_DIR = _PipelinePath(__file__).resolve().parent
-SITE_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_SITE_ROOT", str(SCRIPT_DIR.parent / "site")))
-WORK_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_WORK_ROOT", r"C:\Folder1"))
-
 import os
 import re
 from html import escape
@@ -152,7 +145,7 @@ def process_html_file(file_path, priority_folder, individual_files_folder, ro_fo
 
         source_images = {}
         if Path(file_path).name == "python-scripts-examples.html":
-            source = Path(str(WORK_ROOT / 'fisiere_html')) / Path(file_path).name
+            source = Path(r"C:\Folder1\fisiere_html") / Path(file_path).name
             if source.is_file():
                 source_page = BeautifulSoup(source.read_text(encoding="utf-8-sig"), "html.parser")
                 thumbnail = "images/python-scripts-examples-en-thumb.jpg"
@@ -444,9 +437,9 @@ def main():
     ]
 
     # Căile folderelor
-    priority_folder = str(WORK_ROOT / 'fisiere_gata')
-    individual_files_folder = str(SITE_ROOT / 'Principal 2022' / 'en')
-    ro_folder = str(SITE_ROOT / 'Principal 2022' / 'ro')
+    priority_folder = r"c:\Folder1\fisiere_gata"
+    individual_files_folder = r"e:\Carte\BB\17 - Site Leadership\Principal 2022\en"
+    ro_folder = r"e:\Carte\BB\17 - Site Leadership\Principal 2022\ro"
 
     print("="*60)
     print("SCRIPT: Adaugă imagini în categorii EN (FIX)")

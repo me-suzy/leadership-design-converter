@@ -1,9 +1,3 @@
-
-from pathlib import Path as _PipelinePath
-from os import environ as _pipeline_env
-SCRIPT_DIR = _PipelinePath(__file__).resolve().parent
-WORK_ROOT = _PipelinePath(_pipeline_env.get("WEBSITE_WORK_ROOT", r"C:\Folder1"))
-
 import os
 import re
 import sys
@@ -150,5 +144,5 @@ def process_directory(directory):
                     log_message(f"Eroare la procesarea fișierului {file_path}: {str(e)}")
 
 # Specificați calea către directorul dorit
-directory_path = str(WORK_ROOT / 'fisiere_gata')
+directory_path = r'c:\Folder1\fisiere_gata'
 process_directory(directory_path)
