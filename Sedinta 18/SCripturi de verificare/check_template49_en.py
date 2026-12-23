@@ -100,9 +100,9 @@ if '--rapid' not in sys.argv:
                     sample.write_text(data.replace('lang="en"', 'lang="ro"', 1),encoding='utf8')
                     scope['update_html_file'](str(sample))
                     ro=soup(read(sample))
-                    if ro.select_one('article .meta-author').get_text(strip=True)!='de Neculai Fantanaru' or ro.select_one('article .meta-prefix').get_text(strip=True)!=', în':
+                    if ro.select_one('article .meta-author').get_text(strip=True)!='by Neculai Fantanaru' or ro.select_one('article .meta-prefix').get_text(strip=True)!=', în':
                         issue('Pasul 5: verifică limba RO')
-                    else:print('  OK: în / de în proba cu lang=ro')
+                    else:print('  OK: în / by în proba cu lang=ro')
             except Exception as e:
                 issue(name+' '+repr(e)+' '+log.getvalue()[-300:])
 print('Probleme semnalate:',len(errors))

@@ -55,11 +55,14 @@ def inspect_page(name, data, reference, template=False):
             check(False, f'{name} — HTML5 {pos}: {code} {info}')
         for marker in ('ARTICOL START','ARTICOL FINAL','FLAGS_1','FLAGS','Categories','BOOKS START'):
             check(data.count('<!-- '+marker+' -->')==1, f'{name} — marcaj lipsă sau repetat: {marker}')
-    check(len(page.select('h1'))==1 and bool(page.h1.get_text(strip=True)),name+' — H1 lipsă, gol sau repetat')
-    for match in re.finditer(r'href="javascript[1-9T]"|<\?php|>On [^<]+|>by Neculai|>read more<',data,re.I):
+    if name=='index2.html' or CASES.get(name, False) is None:
+        check(not page.select_one('#blog h1, .category-title'),name+' — titlu suplimentar înainte de listă')
+    else:
+        check(len(page.select('h1'))==1 and bool(page.h1.get_text(strip=True)),name+' — H1 lipsă, gol sau repetat')
+    for match in re.finditer(r'href="javascript[1-9T]"|<\?php|>On [^<]+|>de Neculai Fantanaru<|>read more<',data,re.I):
         check(False, f'{name} — linia {data.count(chr(10),0,match.start())+1} din rezultat, marcaj vechi sau text netradus: {match[0].strip("<>")}')
     if before==len(errors):
-        print(f'[OK] {name} — {len(links)} categorii în ordine, un H1, ID-uri unice')
+        print(f'[OK] {name} — {len(links)} categorii în ordine, titluri verificate, ID-uri unice')
     return page, list(zip(links,names,counts))
 
 def main():
@@ -102,7 +105,7 @@ def main():
                         result = sync(sample)[0]
                         check(bool(re.search(r'"datePublished"\s*:\s*"'+date+'"',result)),name+' — dată JSON-LD incorectă')
                     else:
-                        check(bool(page.select_one('h1.category-title')),name+' — titlul categoriei lipsește')
+                        check(bool(page.select_one('.news_desc h3 a')),name+' — lipsește titlul articolului din listă')
                         check('read more' not in data.lower(), name+' — buton netradus')
                 except Exception:
                     print(log.getvalue()[-1200:])

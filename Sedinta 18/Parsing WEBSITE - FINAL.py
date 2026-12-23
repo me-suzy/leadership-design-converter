@@ -855,9 +855,7 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
 
             text_html_model = text_html_model.replace(articol_categorie_index2, final_text)
             final_text = text_html_model
-            # Titlul categoriei și imaginea primului articol sunt specifice paginii.
-            final_text = re.sub(r'(<h1 class="custom-h1 category-title">).*?(</h1>)',
-                lambda m: m[1] + categ_date_link_title_desc[0][3].strip() + m[2], final_text, count=1)
+            # Imaginea listei provine din primul articol.
             first_file = os.path.join(os.path.dirname(cale_fisier_html), os.path.basename(categ_link_title[0][0]))
             source = read_text_from_file(first_file) if os.path.isfile(first_file) else text_html
             for key in ('image', 'image:width', 'image:height'):
@@ -1500,7 +1498,7 @@ def copiaza_continut_html(cale_fisier_html, cale_fisiere_gata): # astea sunt arg
         bloc = match[0].replace('mt-lg-0" id="hidden">, in', 'mt-lg-0 meta-prefix">, în')
         bloc = bloc.replace('mx-1" id="hidden"', 'mx-1 meta-category"')
         bloc = bloc.replace('id="hidden2" class="color-black', 'class="meta-author color-black')
-        bloc = bloc.replace('>by Neculai Fantanaru<', '>de Neculai Fantanaru<')
+        bloc = bloc.replace('>de Neculai Fantanaru<', '>by Neculai Fantanaru<')
         return re.sub(r'>On (\w+) (\d+), (\d{4})<', lambda m: f'>{m[2]} {m[1].lower()} {m[3]}<', bloc)
     final_text = re.sub(r'<!--STARTDATES-->.*?<!--FINNISHDATES-->', localizeaza_meta, final_text, flags=re.S)
     final_text = final_text.replace('btn-hvr-pink">read more</a>', 'btn-hvr-pink">Citește mai departe</a>')

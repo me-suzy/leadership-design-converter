@@ -1,3 +1,4 @@
+Rulează python verifica_liste_ro.py pentru lotul RO cu index.html și leadership-pro.html. Opțiunea --corecteaza elimină doar H1.category-title dinaintea listei în cele două rezultate și în index2.html.
 Dublu clic pe Verifica.bat pentru testul complet. Fereastra rămâne deschisă.
 În PowerShell, din acest folder, rulează python check_template49.py --rapid pentru cele două șabloane.
 Fără --rapid se testează și patru conversii în directorul temporar al sistemului, plus citirea datelor. Nu se rulează întregul flux BAT de publicare. Codul de ieșire 0 înseamnă succes, 1 indică erori.

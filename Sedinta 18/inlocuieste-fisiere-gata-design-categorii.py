@@ -16,7 +16,7 @@ def update_html_file(file_path):
         content = file.read()
 
     english = bool(re.search(r"""<html\b[^>]*\blang=["']en(?:-[\w-]+)?["']""", content, re.I))
-    prefix, byline, about = ('in', 'by', 'about') if english else ('în', 'de', 'despre')
+    prefix, byline, about = ('in', 'by', 'about') if english else ('în', 'by', 'despre')
     # Găsește secțiunea între ARTICOL START și ARTICOL FINAL
     pattern = r'(<!-- ARTICOL START -->.*?<!-- ARTICOL FINAL -->)'
     main_section = re.search(pattern, content, re.DOTALL)

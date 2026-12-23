@@ -353,7 +353,7 @@ def process_html_file(file_path, priority_folder, individual_files_folder, base_
                             <time datetime="{date.split()[-1]}" class="color-black">{date}, în</time>
                             <a href="{category_url}" class="color-green font-weight-600 mx-1">{category}</a>
                         </div>
-                        <div class="author-info color-black">de {author}</div>
+                        <div class="author-info color-black">by {author}</div>
                     </div>
                 </div>
                 <div class="article-body">
